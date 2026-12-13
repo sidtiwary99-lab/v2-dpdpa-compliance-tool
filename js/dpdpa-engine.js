@@ -5,9 +5,9 @@
 
 export const CONFIG = {
   PRODUCT: 'DPDPA Readiness Review',
-  LEAD_ENDPOINT: '',                                 // optional: URL that receives lead and assessment JSON (POST). Empty = nothing is sent.
+  LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbyHhE11v6A7qgIlSirXQHWkCrtUzf1mPlc-gzeeIovmJsU1R2cARi3mL0nUpkvYx2ZlfA/exec',                                 // optional: URL that receives lead and assessment JSON (POST). Empty = nothing is sent.
   RETENTION_MONTHS: 24,
-  NOTICE_VERSION: 'v2.0-2026-12',
+  NOTICE_VERSION: 'Privacy Notice v1.1 (13 Dec 2026)',
   DEADLINE_ISO: '2027-05-13T00:00:00+05:30',         // DPDP Rules, 2025: Rules 3, 5–16, 22, 23 in force
   LEGAL_VERIFIED_ON: '12 December 2026',
   TARGET_SCORE: 95,

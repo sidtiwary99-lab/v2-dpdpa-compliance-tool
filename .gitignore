@@ -6,6 +6,9 @@ desktop.ini
 # Editor settings
 .vscode/
 
+# Private: the Apps Script receiver names the private inbox
+apps-script/
+
 # Logs
 *.log
 logs/

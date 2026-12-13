@@ -154,6 +154,24 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
       try { await send(); } catch (e2) { console.warn('[DPDPA] Lead POST failed after retry.', e2); }
     }
   }
+  /* The lead as sent to the receiver: presence in India as readable labels. */
+  const leadOut = () => ({ ...state.lead, indiaPresence: (state.lead?.indiaPresence || []).map((v) => INDIA_L[v] || v) });
+  /* Each question's outcome and the selected options, in words, for the receiver's email and sheet. */
+  function readableAnswers(R) {
+    return QUESTIONS.map((q) => {
+      const a = state.answers[q.id];
+      const d = R.doms[q.id];
+      if (!a || (q.id === QK.KIDS && state.q9auto)) return { area: q.name, status: d?.applicable ? `${d.pct}/100` : 'Not applicable', answers: [] };
+      if (a.skipped) return { area: q.name, status: 'Skipped', answers: [] };
+      const lines = q.parts.map((p) => {
+        const ids = Array.isArray(a[p.id]) ? a[p.id] : a[p.id] ? [a[p.id]] : [];
+        const opts = [...(p.options || []), ...(p.exclusive || [])];
+        const labels = ids.map((id) => opts.find((o) => o.id === id)?.label).filter(Boolean);
+        return labels.length ? `${p.label} ${labels.join('; ')}` : '';
+      }).filter(Boolean);
+      return { area: q.name, status: d.applicable ? `${d.pct}/100` : 'Not applicable', answers: lines };
+    });
+  }
 
   /* ======================================================================
      Step 1: organisation details
@@ -212,7 +230,7 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
     $('#ra-f-india').innerHTML = INDIA.map(([v, t, d]) => `<button type="button" class="ra-rcard${v === 'none' ? ' ra-rcard-x' : ''}" role="checkbox" aria-checked="false" data-v="${v}"><span class="ra-cb">${CHECK}</span><span><b>${t}</b>${d}</span></button>`).join('');
 
     $('#ra-notice').innerHTML = leadOn
-      ? `<b>How your information is used.</b> We will use the details you provide and your responses to generate your report and to follow up on the results. Your data is not sold. It is retained for up to ${CONFIG.RETENTION_MONTHS} months or until you withdraw consent, whichever is earlier. To withdraw consent or exercise your rights, use the contact form on this site. <a href="#" data-ra-privacy>Read our full Privacy Notice</a>.`
+      ? `<b>How your information is used.</b> The details you enter here and your answers are sent to us, DPDPA Compliance, to generate your report and so that we can review your results and contact you about them. They are not sold or used for advertising. We keep them for up to ${CONFIG.RETENTION_MONTHS} months or until you withdraw consent, whichever is earlier. To withdraw consent or exercise your rights, email <a href="mailto:wtamahendra@gmail.com">wtamahendra@gmail.com</a>. <a href="#" data-ra-privacy>Read our full Privacy Notice</a>.`
       : '<b>How your information is used.</b> Your details and responses are used only to generate your report in this browser. They are not sent to us unless you choose to request a consultation. <a href="#" data-ra-privacy>Read our full Privacy Notice</a>.';
     $('#ra-c-report-l').innerHTML = leadOn
       ? '<b>Required.</b> I consent to the processing of my details and responses to generate my DPDPA readiness report and to be contacted about the results.'
@@ -270,7 +288,7 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
       state.submissionId = state.submissionId || uuid();
       state.consent = { noticeVersion: CONFIG.NOTICE_VERSION, reportAndFollowUp: true, marketing: leadOn && $('#ra-c-mkt').checked, capturedAt: isoIST(now) };
       state.bot = !!$('#ra-f-hp').value;
-      if (!state.bot) post({ event: 'lead_created', submissionId: state.submissionId, timestamp: isoIST(now), lead: state.lead, consent: state.consent });
+      if (!state.bot) post({ event: 'lead_created', submissionId: state.submissionId, timestamp: isoIST(now), lead: leadOut(), consent: state.consent });
       state.qi = 0; show('quiz'); renderQ(0);
     });
   }
@@ -469,11 +487,13 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
     }
     state.result = R;
     const payload = {
-      event: 'assessment_completed', submissionId: state.submissionId, timestamp: isoIST(now), lead: state.lead, consent: state.consent,
+      event: 'assessment_completed', submissionId: state.submissionId, timestamp: isoIST(now), lead: leadOut(), consent: state.consent,
       assessment: {
         answers: state.answers, domainScores: Object.fromEntries(QUESTIONS.map((q) => [q.key, R.doms[q.id].applicable ? R.doms[q.id].pct : null])), overall: R.score, rawScore: R.raw,
-        band: R.band.name, capped: R.capped, criticalFlags: R.flags.map((f) => f.id), penaltyHeads: Object.fromEntries(Object.entries(R.heads).map(([k, v]) => [`head${k}`, HEAD_STATUS[v]])),
-        dataSensitivity: R.sensitivity, skipped: R.skipped.map((q) => q.key), children: R.children, leadPriority: R.leadPriority, topActions: R.top3.map((r) => r.rec),
+        band: R.band.name, capped: R.capped, criticalFlags: R.flags.map((f) => f.id), criticalFlagLabels: R.flags.map((f) => f.label),
+        penaltyHeads: Object.fromEntries(Object.entries(R.heads).map(([k, v]) => [`head${k}`, HEAD_STATUS[v]])),
+        dataSensitivity: R.sensitivity, skipped: R.skipped.map((q) => q.key), skippedNames: R.skipped.map((q) => q.name), children: R.children,
+        leadPriority: R.leadPriority, topActions: R.top3.map((r) => r.rec), readable: readableAnswers(R),
       },
     };
     if (!state.bot && leadOn) { state.pending = payload; post(payload).then(() => { if (state.pending === payload) state.pending = null; }); }

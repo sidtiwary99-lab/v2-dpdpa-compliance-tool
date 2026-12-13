@@ -11,6 +11,33 @@ import {
   initScrollFlowConduit,
 } from './motion-visuals.js';
 import { initHomepageStudio, initFullAssessment } from './assessment.js';
+import { CONFIG, isoIST, esc } from './dpdpa-engine.js';
+
+/* ---------- form delivery: every site form posts to the same receiver (CONFIG.LEAD_ENDPOINT) ---------- */
+const FORMS_ON = !!CONFIG.LEAD_ENDPOINT;
+const CONTACT_EMAIL = 'wtamahendra@gmail.com';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+async function sendToInbox(payload) {
+  if (!FORMS_ON) return false;
+  const body = JSON.stringify(payload);
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      // text/plain keeps this a simple request (no CORS preflight), which the receiver needs.
+      const res = await fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json().catch(() => ({ ok: true }));
+      if (data && data.ok === false) throw new Error(data.error || 'rejected');
+      return true;
+    } catch (err) {
+      if (attempt === 1) await new Promise((r) => setTimeout(r, 1500));
+      else console.warn('[DPDPA] Form delivery failed.', err);
+    }
+  }
+  return false;
+}
+
+const consentRecord = () => ({ given: true, noticeVersion: CONFIG.NOTICE_VERSION, capturedAt: isoIST(Date.now()) });
 
 function showToast(message) {
   const toast = document.getElementById('global-toast');
@@ -207,30 +234,63 @@ function bindContactForm(formEl) {
   wirePillGroup('[data-role-pill]', (val) => { selectedRole = val; });
   wirePillGroup('[data-topic-pill]', (val) => { selectedTopic = val; });
 
-  formEl.addEventListener('submit', (e) => {
+  const statusBox = formEl.querySelector('[data-form-status]');
+  const setStatus = (html, ok) => {
+    if (!statusBox) return;
+    statusBox.style.display = 'block';
+    statusBox.style.background = ok ? 'var(--emerald-soft)' : 'var(--crimson-soft)';
+    statusBox.style.color = ok ? 'var(--emerald)' : 'var(--crimson)';
+    statusBox.innerHTML = html;
+  };
+  const mailLink = `<a href="mailto:${CONTACT_EMAIL}" style="color:inherit;text-decoration:underline">${CONTACT_EMAIL}</a>`;
+  let busy = false;
+
+  formEl.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (busy) return;
     const name = formEl.querySelector('[name="fullName"]').value.trim();
-    const email = formEl.querySelector('[name="workEmail"]').value.trim();
+    const email = formEl.querySelector('[name="workEmail"]').value.trim().toLowerCase();
+    const organisation = formEl.querySelector('[name="organization"]')?.value.trim() || '';
     const query = formEl.querySelector('[name="queryText"]').value.trim();
     const consent = formEl.querySelector('[name="consentCheck"]').checked;
+    const hp = formEl.querySelector('[name="company_fax"]')?.value || '';
 
     if (!name || !email || !query) {
       showToast('Please complete your name, work email, and query details.');
       return;
     }
+    if (!EMAIL_RE.test(email)) {
+      showToast('Please enter a valid work email address.');
+      return;
+    }
     if (!consent) {
-      showToast('Please confirm the privacy consent notice before submitting.');
+      showToast('Please tick the consent box so that we can respond to your enquiry.');
+      return;
+    }
+    if (!FORMS_ON) {
+      setStatus(`Our enquiry form is temporarily unavailable. Please email us at ${mailLink}.`, false);
       return;
     }
 
-    const refId = `DPDPA-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    const statusBox = formEl.querySelector('[data-form-status]');
-    if (statusBox) {
-      statusBox.style.display = 'block';
-      statusBox.innerHTML = `<strong>Inquiry logged (${refId})</strong> — Received for ${name} (${selectedRole} · ${selectedTopic}). Our specialist desk responds within 4 business hours.`;
+    const btn = formEl.querySelector('[type="submit"]');
+    const label = btn.textContent;
+    busy = true; btn.disabled = true; btn.textContent = 'Sending…';
+    const reference = `DPDPA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const ok = await sendToInbox({
+      event: 'contact', reference, timestamp: isoIST(Date.now()),
+      source: formEl.id === 'home-contact-form' ? 'Home page' : 'Contact page',
+      name, email, organisation, role: selectedRole, topic: selectedTopic, message: query,
+      consent: consentRecord(), hp,
+    });
+    busy = false; btn.disabled = false; btn.textContent = label;
+
+    if (ok) {
+      setStatus(`<strong>Thank you, ${esc(name)}.</strong> Your enquiry has reached us (reference ${reference}). We will reply to ${esc(email)}.`, true);
+      showToast('Your enquiry has been sent.');
+      formEl.reset();
+    } else {
+      setStatus(`We could not send your enquiry. Please try again, or email us at ${mailLink}.`, false);
     }
-    showToast(`Inquiry ${refId} submitted securely.`);
-    formEl.reset();
   });
 }
 
@@ -304,15 +364,33 @@ document.addEventListener('DOMContentLoaded', () => {
     onLaunchFull: () => switchView('assessment'),
   });
 
-  document.getElementById('blog-newsletter-form')?.addEventListener('submit', (e) => {
+  const nlForm = document.getElementById('blog-newsletter-form');
+  nlForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inp = document.getElementById('blog-newsletter-input');
-    if (!inp?.value.trim()) {
-      showToast('Enter a work email to subscribe to monthly DPDPA briefings.');
+    const email = inp?.value.trim().toLowerCase() || '';
+    if (!EMAIL_RE.test(email)) {
+      showToast('Enter a valid work email to subscribe to the DPDPA briefings.');
       return;
     }
-    showToast(`Subscribed ${inp.value.trim()} to DPDPA Compliance Briefings.`);
-    inp.value = '';
+    if (!FORMS_ON) {
+      showToast(`Sign-ups are temporarily unavailable. Please email ${CONTACT_EMAIL} to subscribe.`);
+      return;
+    }
+    const btn = nlForm.querySelector('[type="submit"]');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const ok = await sendToInbox({
+      event: 'newsletter', timestamp: isoIST(Date.now()), email, source: 'Blog page',
+      consent: consentRecord(), hp: nlForm.querySelector('[name="company_fax"]')?.value || '',
+    });
+    btn.disabled = false; btn.textContent = label;
+    if (ok) {
+      showToast('You are subscribed. You can unsubscribe at any time.');
+      inp.value = '';
+    } else {
+      showToast(`We could not complete your sign-up. Please try again, or email ${CONTACT_EMAIL}.`);
+    }
   });
 
   bindContactForm(document.getElementById('home-contact-form'));

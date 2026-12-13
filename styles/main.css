@@ -2072,6 +2072,17 @@ a {
   flex-wrap: wrap;
 }
 
+.nl-note {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.nl-note .text-link-btn {
+  font-size: inherit;
+}
+
 .footer-mail {
   color: var(--cobalt);
   text-decoration: underline;

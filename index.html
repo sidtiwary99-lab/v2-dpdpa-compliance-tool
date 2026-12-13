@@ -622,14 +622,15 @@
             </div>
 
             <label class="consent-check-label">
-              <input type="checkbox" name="consentCheck" checked />
+              <input type="checkbox" name="consentCheck" />
               <span>I consent to DPDPA Compliance processing this inquiry solely to respond to my request (<button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button> &amp; <button type="button" class="text-link-btn" data-route="terms">Terms</button>).</span>
             </label>
 
+            <input class="ra-hp" type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div data-form-status style="display:none;background:var(--emerald-soft);color:var(--emerald);padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.45"></div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px">
-              <span style="font-size:12px;color:var(--ink-muted)">Encrypted in transit &nbsp;·&nbsp; Zero third-party sharing</span>
+              <span style="font-size:12px;color:var(--ink-muted)">Encrypted in transit &nbsp;·&nbsp; Never sold or used for advertising</span>
               <button type="submit" class="btn-pill btn-peach">Submit Inquiry →</button>
             </div>
           </form>
@@ -808,7 +809,9 @@
             <div class="email-capsule" style="max-width:440px;background:#ffffff">
               <input id="blog-newsletter-input" type="email" placeholder="name@organization.com" aria-label="Newsletter email" />
               <button type="submit" class="btn-pill btn-cobalt btn-sm">Subscribe →</button>
+              <input class="ra-hp" type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" />
             </div>
+            <p class="nl-note">By subscribing, you agree to receive our briefings by email, as described in our <button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button>. You can unsubscribe at any time.</p>
           </form>
         </div>
       </section>
@@ -872,9 +875,10 @@
               <textarea class="field-textarea" id="pc-query" name="queryText" placeholder="Tell us about your organization's data footprint, timeline, or assessment goals..." required></textarea>
             </div>
             <label class="consent-check-label">
-              <input type="checkbox" name="consentCheck" checked />
+              <input type="checkbox" name="consentCheck" />
               <span>I consent to DPDPA Compliance processing this inquiry solely to respond to my request (<button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button>).</span>
             </label>
+            <input class="ra-hp" type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div data-form-status style="display:none;background:var(--emerald-soft);color:var(--emerald);padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.45"></div>
             <button type="submit" class="btn-pill btn-cobalt" style="align-self:flex-end">Submit Inquiry →</button>
           </form>
@@ -891,14 +895,14 @@
           <header class="legal-head">
             <span class="kicker">PRIVACY NOTICE · DPDP ACT, 2023</span>
             <h1 class="section-h2" id="pn-title">Privacy Notice</h1>
-            <p class="legal-meta">Version 1.0 &nbsp;·&nbsp; Effective 13 December 2026 &nbsp;·&nbsp; Issued under Section 5 of the Digital Personal Data Protection Act, 2023 and Rule 3 of the Digital Personal Data Protection Rules, 2025</p>
+            <p class="legal-meta">Version 1.1 &nbsp;·&nbsp; Effective 13 December 2026 &nbsp;·&nbsp; Issued under Section 5 of the Digital Personal Data Protection Act, 2023 and Rule 3 of the Digital Personal Data Protection Rules, 2025</p>
           </header>
 
           <div class="legal-summary">
             <h2>At a glance</h2>
             <ul>
-              <li><b>The Readiness Review runs in your browser.</b> The details and answers you enter are used only to build your report on your own device. They are not sent to us or stored by us.</li>
-              <li><b>We collect personal data only when you contact us</b>, request a consultation, subscribe to our briefings or make a request under this notice, and only what you choose to give us.</li>
+              <li><b>The Readiness Review shares your details and answers with us.</b> When you use it, the details you enter, your answers and your results are sent to us so that we can generate your report, review your results and contact you about them.</li>
+              <li><b>We collect personal data only when you use the Readiness Review</b>, contact us, request a consultation, subscribe to our briefings or make a request under this notice, and only what you choose to give us.</li>
               <li><b>No cookies, analytics or advertising trackers</b> are used on this website. We never sell personal data.</li>
               <li><b>You can withdraw consent and exercise your rights at any time</b> by writing to our Grievance Officer at <a href="mailto:wtamahendra@gmail.com">wtamahendra@gmail.com</a>. If your grievance is not resolved, you may complain to the Data Protection Board of India.</li>
             </ul>
@@ -962,7 +966,7 @@
             <p>We collect personal data in three ways:</p>
             <ul>
               <li><b>Directly from you</b>, when you submit an enquiry or consultation request, subscribe to our briefings, write to us, or make a request or grievance under this notice. You decide what to provide. Fields marked as required are only those we need to respond to you.</li>
-              <li><b>In your browser only</b>, when you use the Readiness Review. The organisation details and answers you enter are processed on your own device to calculate your score and create your report. They are not transmitted to us, and we cannot see them.</li>
+              <li><b>Through the Readiness Review.</b> When you submit your organisation details, they are sent to us. When you finish the assessment, your answers, score and results are sent to us as well. Your report is generated in your browser, and you can download it there.</li>
               <li><b>Automatically, through our service providers</b>, when your device loads the Website. Our hosting and font providers receive basic technical data, such as your IP address and browser type, as described in row 6 of the table in section 4.</li>
             </ul>
             <p>We do not obtain personal data about you from data brokers, social media or other third-party sources. We do not ask for, and do not need, sensitive information such as Aadhaar or other identity numbers, financial account details, health or biometric data. Please do not include such information in forms or messages you send us.</p>
@@ -978,10 +982,10 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-label="Personal data"><b>1. Readiness Review</b>Your name, designation (optional), work email, organisation name, organisation website (optional), number of employees, presence in India, and your answers to the assessment questions.</td>
-                    <td data-label="Purpose and service enabled">To calculate your readiness score and generate your PDF report on your own device. This data is not sent to or stored by us.</td>
+                    <td data-label="Personal data"><b>1. Readiness Review</b>Your name, designation (optional), work email, organisation name, organisation website (optional), number of employees, presence in India, your answers to the assessment questions, and your resulting score and findings.</td>
+                    <td data-label="Purpose and service enabled">To generate your readiness score and PDF report; and to review your results and contact you about them, including to offer a consultation.</td>
                     <td data-label="Basis under the Act">Your consent, given by ticking the consent box on the form (Section 6).</td>
-                    <td data-label="Retention">Not retained by us. Held only in your browser’s memory and cleared when you close or reload the page.</td>
+                    <td data-label="Retention">24 months from submission, or until you withdraw consent, whichever is earlier, unless a longer period is required by law.</td>
                   </tr>
                   <tr>
                     <td data-label="Personal data"><b>2. Enquiries and consultation requests</b>Full name, work email, role, topic of enquiry, your message, and any assessment score or other details you choose to include.</td>
@@ -996,7 +1000,7 @@
                     <td data-label="Retention">12 months from our last communication, unless needed for a request under row 5 or required by law.</td>
                   </tr>
                   <tr>
-                    <td data-label="Personal data"><b>4. DPDPA briefings</b>Your work email address.</td>
+                    <td data-label="Personal data"><b>4. DPDPA briefings</b>Your work email address, given through the briefings sign-up form or the optional updates box in the Readiness Review.</td>
                     <td data-label="Purpose and service enabled">To send you periodic briefings and updates on the Act, the Rules and our resources.</td>
                     <td data-label="Basis under the Act">Your consent (Section 6), which you can withdraw at any time.</td>
                     <td data-label="Retention">Until you unsubscribe or withdraw consent. A record of your subscription and unsubscription is kept for one year from the date of processing (Rule 8(3)).</td>
@@ -1037,7 +1041,7 @@
             <ul>
               <li><b>To Data Processors</b> that help us run the Website and communicate with you, under their contractual terms:
                 <ul>
-                  <li>Google LLC, for email (Gmail), which we use for correspondence at wtamahendra@gmail.com, and for Google Fonts, which supplies the Website’s typefaces; and</li>
+                  <li>Google LLC, for email (Gmail), which we use for correspondence; for Google Apps Script and Google Sheets, which receive and store the details submitted through the Website’s forms and the Readiness Review; and for Google Fonts, which supplies the Website’s typefaces; and</li>
                   <li>GitHub, Inc., which hosts the Website (GitHub Pages).</li>
                 </ul>
               </li>
@@ -1052,7 +1056,7 @@
           <section class="legal-block" id="pn-7">
             <h2>7. Transfer of personal data outside India</h2>
             <p>Our service providers store and process data on servers that may be located outside India, including in the United States of America. Under Section 16 of the Act, personal data may be transferred to a country or territory outside India unless the Central Government has restricted transfers to it by notification. Such transfers are subject to any requirements specified under the Rules and to any other law in force in India that provides a higher degree of protection.</p>
-            <p>We do not transfer personal data to any country or territory restricted by the Central Government. If a restriction affects one of our service providers, we will stop the transfer and update this notice. The details and answers you enter in the Readiness Review stay on your device and are not transferred.</p>
+            <p>We do not transfer personal data to any country or territory restricted by the Central Government. If a restriction affects one of our service providers, we will stop the transfer and update this notice.</p>
           </section>
 
           <section class="legal-block" id="pn-8">
@@ -1068,7 +1072,7 @@
               <li><b>Encryption in transit:</b> the Website is served only over secure HTTPS connections.</li>
               <li><b>Access control:</b> personal data can be accessed only by persons we authorise who need it, through accounts protected by strong passwords and multi-factor authentication.</li>
               <li><b>Reputable service providers</b> that maintain their own information security programmes.</li>
-              <li><b>Data minimisation:</b> the Readiness Review runs on your device, so your assessment answers never reach us.</li>
+              <li><b>Data minimisation:</b> we ask only for the information we need, and the Website does not collect data in the background through cookies or trackers.</li>
               <li><b>Periodic review</b> of these measures.</li>
             </ul>
             <p>No method of transmission or storage is completely secure. If a personal data breach occurs, we will, as required by Section 8(6) of the Act and Rule 7 of the Rules:</p>
@@ -1188,7 +1192,7 @@
           <header class="legal-head">
             <span class="kicker">TERMS OF USE</span>
             <h1 class="section-h2" id="tu-title">Terms of Use</h1>
-            <p class="legal-meta">Version 1.0 &nbsp;·&nbsp; Effective 13 December 2026 &nbsp;·&nbsp; Governed by the laws of India &nbsp;·&nbsp; Courts at Lalitpur, Uttar Pradesh</p>
+            <p class="legal-meta">Version 1.1 &nbsp;·&nbsp; Effective 13 December 2026 &nbsp;·&nbsp; Governed by the laws of India &nbsp;·&nbsp; Courts at Lalitpur, Uttar Pradesh</p>
           </header>
 
           <div class="legal-summary">
@@ -1265,7 +1269,7 @@
           <section class="legal-block" id="tu-6">
             <h2>6. The Readiness Review and your report</h2>
             <ol class="legal-alpha">
-              <li>The Readiness Review runs in your browser. The information you enter is processed on your device to generate the Report and is not transmitted to us, as explained in our Privacy Notice.</li>
+              <li>The Report is generated in your browser. The details and answers you enter, and your results, are also sent to us and handled as explained in our Privacy Notice.</li>
               <li>The Report is generated automatically from your answers alone. We do not verify the information you provide, and the Report is only as accurate and complete as your answers. Questions you skip are left out of the score.</li>
               <li>The Report is an indicative self-assessment. It is not an audit, certification, attestation or assurance of compliance with the Act, the Rules or any other law, and you must not present it as such to any regulator, customer, investor or other person.</li>
               <li>Penalty exposure, risk ratings, timelines and recommendations in the Report are indicative illustrations based on the maximum penalties under the Act and general practice. They do not predict any outcome or any penalty the Data Protection Board of India may impose.</li>
