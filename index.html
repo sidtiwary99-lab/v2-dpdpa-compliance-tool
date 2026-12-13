@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPDPA Compliance — India DPDP Act 2023 Readiness &amp; Diagnostic Platform</title>
+  <meta name="description" content="Benchmark your organization's readiness for India's Digital Personal Data Protection Act, 2023 in 3 minutes. Interactive personal data flow mapping, compliance clock, and diagnostic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/motion.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/assessment.css" />
+</head>
+<body>
+  <!-- Top Indian Statutory Jurisdiction Ribbon with High-Res Tiranga & Ashok Stambh PNGs -->
+  <div class="jurisdiction-bar">
+    <div class="jurisdiction-inner">
+      <div class="jurisdiction-left">
+        <span class="ashok-badge-wrap" title="Ashok Stambh Statutory Reference">
+          <img class="ashok-img" src="./assets/ashok-stambh.png" alt="Ashok Stambh emblem" />
+        </span>
+        <img class="tiranga-img" src="./assets/tiranga.png" alt="Indian Tiranga flag" />
+        <span>Aligned with India’s <strong>Digital Personal Data Protection Act, 2023</strong> (Act No. 22 of 2023) &amp; DPDP Rules, 2025</span>
+      </div>
+      <div class="jurisdiction-meta">
+        <span>GAZETTE REF: SEC. 4–17</span>
+        <span>·</span>
+        <span>SCHEDULE I ₹250 CR EXPOSURE</span>
+        <span>·</span>
+        <span>ENFORCEMENT: MAY 13, 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Apple-Style Frosted Header (DPDPA Compliance + Tiranga) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" data-route="home" aria-label="DPDPA Compliance Home">
+        <img class="brand-ashok" src="./assets/ashok-stambh.png" alt="Ashok Stambh Emblem" />
+        <img src="./assets/shield.svg" alt="" width="24" height="24" />
+        <span class="brand-title">DPDPA Compliance</span>
+        <img class="brand-tiranga" src="./assets/tiranga.png" alt="Indian National Flag" title="Republic of India DPDP Framework" />
+      </button>
+
+      <nav class="nav-links" id="primary-nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-pill is-active" data-nav-view="home" data-route="home">Overview</button>
+        <button type="button" class="nav-pill" data-nav-view="assessment" data-route="assessment">Assessment Tool</button>
+        <button type="button" class="nav-pill" data-nav-view="resources" data-route="resources">Resources</button>
+        <button type="button" class="nav-pill" data-nav-view="blog" data-route="blog">Blog</button>
+        <button type="button" class="nav-pill" data-nav-view="privacy" data-route="privacy">Privacy &amp; Terms</button>
+        <button type="button" class="nav-pill" data-nav-view="contact" data-route="contact">Contact Us</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-cobalt btn-sm" data-route="assessment">Free 3-Min Check →</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================ -->
+    <!-- VIEW 1: HOME — LANDING PAGE                                      -->
+    <!-- ================================================================ -->
+    <div id="view-home">
+      <!-- HERO SECTION WITH SIRCLE TEAL-PEACH CURTAIN SHEET & BORDERLESS DATA DIAGRAM -->
+      <section class="hero-section">
+        <div class="hero-grid hero-curtain-inner">
+          <div class="hero-copy">
+            <span class="kicker reveal-hero-item" style="animation-delay:0s">INDIA DPDP ACT 2023 &nbsp;·&nbsp; READINESS DIAGNOSTIC</span>
+            <h1 class="hero-h1" id="hero-headline">Know your DPDPA<br />exposure in 3 minutes.</h1>
+            <p class="hero-sub reveal-hero-item" style="animation-delay:0.32s">A free DPDP assessment PDF that will help you identify gaps and be compliant.</p>
+
+            <div class="hero-cta-row reveal-hero-item" style="animation-delay:0.46s">
+              <button type="button" class="btn-pill btn-peach" data-route="assessment">Run Free Assessment →</button>
+              <button type="button" class="btn-pill btn-hero-ghost" data-route="home" data-scroll="home-contact-section">Talk to a DPDP specialist →</button>
+            </div>
+
+            <div class="hero-meta-row reveal-hero-item" style="animation-delay:0.58s">
+              <span>No setup required</span>
+              <span>·</span>
+              <span>Board PDF included</span>
+              <span>·</span>
+              <span class="hero-assessed-tag"><strong class="org-assessed-live">700</strong>+ organizations assessed</span>
+            </div>
+          </div>
+
+          <!-- FLAT, STRAIGHT, BORDERLESS INTERACTIVE PERSONAL DATA FLOW DIAGRAM -->
+          <div class="hero-flow-surface" aria-label="Interactive Personal Data Flow Diagram">
+            <div class="stakeholder-banner">
+              <div class="stakeholder-pill">
+                <span class="stakeholder-role">DATA PRINCIPALS</span>
+                <span class="stakeholder-desc">Individuals sharing personal data via channels</span>
+              </div>
+              <div class="stakeholder-pill">
+                <span class="stakeholder-role">DATA FIDUCIARY (YOU)</span>
+                <span class="stakeholder-desc">Determines purpose, safeguards &amp; compliance</span>
+              </div>
+              <div class="stakeholder-pill">
+                <span class="stakeholder-role">DATA PROCESSORS</span>
+                <span class="stakeholder-desc">Third parties processing data on your behalf</span>
+              </div>
+            </div>
+
+            <div class="hero-diagram-canvas" id="hero-diagram-canvas">
+              <svg class="hero-flow-svg" id="hero-flow-svg"></svg>
+
+              <!-- Left: Collection Channels -->
+              <div class="channel-col">
+                <button type="button" class="channel-node-btn" data-hero-channel="website">
+                  <span class="channel-icon" style="background:#e5f3f6;color:#1c7c96">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </span>
+                  <span>Website &amp; Forms</span>
+                </button>
+
+                <button type="button" class="channel-node-btn" data-hero-channel="whatsapp">
+                  <span class="channel-icon" style="background:#e3f3f5;color:#166b82">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.14-1.35a9.95 9.95 0 0 0 4.89 1.26h.01c5.51 0 9.99-4.47 9.99-9.99C22.03 6.47 17.55 2 12.03 2Zm5.81 14.18c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
+                  </span>
+                  <span>WhatsApp Leads</span>
+                </button>
+
+                <button type="button" class="channel-node-btn" data-hero-channel="app">
+                  <span class="channel-icon" style="background:#f9ebe4;color:#c9754d">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  </span>
+                  <span>Mobile App &amp; SDK</span>
+                </button>
+
+                <button type="button" class="channel-node-btn" data-hero-channel="email">
+                  <span class="channel-icon" style="background:#f4eef5;color:#7e5b84">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <span>Support &amp; Email</span>
+                </button>
+              </div>
+
+              <!-- Center: Centered Data Fiduciary Hub (Dead-Center Alignment) -->
+              <div class="vault-center-col">
+                <div class="fiduciary-vault-core" id="hero-fiduciary-core" role="button" tabindex="0">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C7C96" stroke-width="1.8">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    <path d="M9.5 12l2 2 3.5-4" stroke="#C9754D" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div style="font-size:14px;font-weight:700;color:var(--ink-primary)">Data Fiduciary</div>
+                  <div style="font-size:11.5px;color:var(--ink-slate);line-height:1.35">Your Organization<br />Governs Purpose &amp; Rights</div>
+                </div>
+              </div>
+
+              <!-- Right: Downstream Data Processors -->
+              <div class="processor-col">
+                <button type="button" class="processor-node-btn" data-hero-processor="Cloud Storage">
+                  <span class="channel-icon" style="background:#e5f3f6;color:#1c7c96">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                  </span>
+                  <span>Cloud Storage</span>
+                </button>
+
+                <button type="button" class="processor-node-btn" data-hero-processor="CRM & Marketing">
+                  <span class="channel-icon" style="background:#f9ebe4;color:#c9754d">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span>CRM &amp; Marketing</span>
+                </button>
+
+                <button type="button" class="processor-node-btn" data-hero-processor="Analytics Engine">
+                  <span class="channel-icon" style="background:#f4eef5;color:#7e5b84">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  </span>
+                  <span>Analytics Engine</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dataset-exposed-strip" aria-label="Personal Data Sets Exposed">
+              <span class="dataset-exposed-lbl">Personal Data Flowing:</span>
+              <button type="button" class="dataset-chip packet-chip-float" data-hero-dataset="Name">Name</button>
+              <button type="button" class="dataset-chip packet-chip-float" style="animation-delay:0.3s" data-hero-dataset="Phone Number">Phone Number</button>
+              <button type="button" class="dataset-chip packet-chip-float" style="animation-delay:0.6s" data-hero-dataset="Email Address">Email Address</button>
+              <button type="button" class="dataset-chip packet-chip-float" style="animation-delay:0.9s" data-hero-dataset="Home Address">Home Address</button>
+              <button type="button" class="dataset-chip packet-chip-float" style="animation-delay:1.2s" data-hero-dataset="Order History">Order History</button>
+              <button type="button" class="dataset-chip packet-chip-float" style="animation-delay:1.5s" data-hero-dataset="Device & IP">Device &amp; IP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLENDED LIGHT COMPLIANCE CLOCK + FALLING DIGITS -->
+      <section class="clock-band" aria-label="DPDP Rules Enforcement Countdown">
+        <div class="clock-grid">
+          <div class="statutory-emblem-row">
+            <div class="emblem-light-badge">
+              <img class="clock-ashok" src="./assets/ashok-stambh.png" alt="Ashok Stambh Emblem of India" />
+              <img src="./assets/tiranga.png" alt="Indian National Flag" style="height:16px;width:24px;object-fit:contain;border-radius:2px" />
+            </div>
+            <div>
+              <span class="kicker">STATUTORY ENFORCEMENT DEADLINE · RULE 1 (DPDP RULES, 2025)</span>
+              <h2 style="font-size:28px;line-height:1.18;font-weight:700;margin-top:6px;letter-spacing:-0.02em;color:var(--ink-primary)">
+                Time left until full DPDPA penalties activate.
+              </h2>
+              <p style="font-size:14px;color:var(--ink-slate);margin-top:6px;line-height:1.5">
+                Following Gazette publication on Nov 13, 2025, full Data Fiduciary obligations &amp; Schedule I fines up to ₹250 Cr take effect on <strong>May 13, 2027 (00:00 IST)</strong>.
+              </p>
+              <div class="phase-timeline">
+                <span>✓ Phase 1 (Nov 2025): Board Constituted</span>
+                <span>✓ Phase 2 (Nov 2026): Consent Managers</span>
+                <span style="color:var(--cobalt);font-weight:600">⏳ Phase 3 (May 13, 2027): Full Penalties</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown-digits" aria-live="polite">
+            <div class="clock-unit">
+              <div class="clock-num-wrap"><div class="clock-num" id="clock-days">151</div></div>
+              <div class="clock-lbl">DAYS</div>
+            </div>
+            <div class="clock-unit">
+              <div class="clock-num-wrap"><div class="clock-num" id="clock-hours">06</div></div>
+              <div class="clock-lbl">HOURS</div>
+            </div>
+            <div class="clock-unit">
+              <div class="clock-num-wrap"><div class="clock-num" id="clock-mins">31</div></div>
+              <div class="clock-lbl">MINUTES</div>
+            </div>
+            <div class="clock-unit">
+              <div class="clock-num-wrap"><div class="clock-num" id="clock-secs">23</div></div>
+              <div class="clock-lbl">SECONDS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BORDERLESS SCROLL-DRIVEN DATA FLOW & LINEAR STAKEHOLDER CIRCUIT -->
+      <section class="section-alabaster" id="home-data-flow">
+        <div class="flow-header scroll-reveal">
+          <h2 class="section-h2">Watch your data earn<br />compliance as it moves.</h2>
+          <p class="editorial-sub">
+            Built directly into the page with zero boxed tiles—follow how raw customer exposure flows cleanly from collection channels through stakeholders into live audit graphs.
+          </p>
+        </div>
+
+        <div class="flow-pipeline-wrap" id="flow-pipeline-wrap">
+          <svg class="flow-conduit-svg" viewBox="0 0 1180 980" preserveAspectRatio="none">
+            <path d="M 240 120 C 240 310, 940 270, 940 470 C 940 670, 240 620, 240 830" fill="none" stroke="#1C7C96" stroke-opacity="0.16" stroke-width="3" />
+            <path id="scroll-conduit-solid" class="conduit-dash-flow" d="M 240 120 C 240 310, 940 270, 940 470 C 940 670, 240 620, 240 830" fill="none" stroke="#1C7C96" stroke-width="2.4" stroke-linecap="round" />
+            <circle id="scroll-flow-bead" cx="240" cy="120" r="8" fill="#1C7C96" stroke="#ffffff" stroke-width="3" />
+          </svg>
+
+          <!-- STAGE 01: Kinetic Pop-Up Business Personal Data Exposure Radar (Scroll-Spun Orbit Rings) -->
+          <div class="flow-row flow-stage-card">
+            <div class="flow-visual-borderless" data-scrub-parallax="-0.06">
+              <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> LIVE PERSONAL DATA EXPOSURE RADAR</span>
+              <div class="exposure-popup-stage" id="stage1-popup-stage">
+                <svg class="exposure-radar-svg" id="stage1-radar-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet">
+                  <g id="stage1-orbit-rings">
+                    <circle cx="280" cy="180" r="78" fill="none" stroke="#1C7C96" stroke-opacity="0.22" stroke-dasharray="5 6" />
+                    <circle cx="280" cy="180" r="126" fill="none" stroke="#C9754D" stroke-opacity="0.2" stroke-dasharray="5 6" />
+                    <circle cx="280" cy="180" r="168" fill="none" stroke="#1C7C96" stroke-opacity="0.14" stroke-dasharray="3 6" />
+                  </g>
+                  <circle class="core-radar-wave" cx="280" cy="180" r="58" fill="none" stroke="#1C7C96" stroke-width="1.5" />
+                  <circle class="core-radar-wave" style="animation-delay:1.6s" cx="280" cy="180" r="58" fill="none" stroke="#C9754D" stroke-width="1.5" />
+                </svg>
+                <div class="exposure-center-orb">
+                  <span class="kicker" style="font-size:9px;letter-spacing:0.06em">EXPOSURE CORE</span>
+                  <strong style="font-size:12.5px;line-height:1.25;margin-top:3px;color:var(--ink-primary)">Business ↔<br />Individual</strong>
+                  <span style="font-size:10.5px;color:var(--cobalt);font-weight:600;margin-top:4px"><span id="exposure-popup-count">12</span>+ Touchpoints</span>
+                </div>
+                <div class="exposure-nodes-layer" id="stage1-nodes-layer"></div>
+              </div>
+              <div class="circuit-readout-strip" id="stage1-popup-readout">Everyday customer touchpoints pop up continuously around your business.</div>
+            </div>
+            <div class="flow-copy" data-scrub-parallax="0.04">
+              <span class="kicker">STAGE 01 &nbsp;·&nbsp; EVERYDAY PERSONAL DATA EXPOSURE</span>
+              <span class="sircle-mask"><h3 class="sircle-mask-inner">One customer interaction sparks hidden exposure.</h3></span>
+              <p>From website visits and WhatsApp chats to checkout addresses, delivery logs, and HR records—personal data keeps popping up across every daily business workflow.</p>
+            </div>
+          </div>
+
+          <!-- STAGE 02: Borderless Linear Stakeholder Circuit (Multi-Axis Converging Nodes) -->
+          <div class="flow-row is-reversed flow-stage-card">
+            <div class="flow-copy" data-scrub-parallax="0.04">
+              <span class="kicker">STAGE 02 &nbsp;·&nbsp; LINEAR STAKEHOLDER CIRCUIT</span>
+              <span class="sircle-mask"><h3 class="sircle-mask-inner">Clear roles: Principal, Fiduciary &amp; Processors.</h3></span>
+              <p>Hover or click any stakeholder node in this linear circuit to understand legal accountability under Sections 2, 6, and 8—and how datasets flow safely across your stack.</p>
+            </div>
+
+            <div class="flow-visual-borderless" data-scrub-parallax="-0.05">
+              <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> INTERACTIVE STAKEHOLDER LINEAGE CIRCUIT</span>
+              <div class="linear-circuit-grid">
+                <button type="button" class="linear-node" data-converge="left" data-stakeholder-id="principal">
+                  <span class="kicker" style="font-size:10px">01 · DATA PRINCIPAL</span>
+                  <div class="linear-node-title">Individual / Customer</div>
+                  <div class="linear-node-sub">Owns &amp; consents to personal datasets</div>
+                  <div class="linear-dataset-tags">
+                    <span>Name</span><span>Phone</span><span>Email</span><span>Address</span><span>Device ID</span>
+                  </div>
+                </button>
+
+                <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true">
+                  <path class="conduit-dash-flow" d="M 2 12 L 28 12" stroke="#1C7C96" stroke-width="2.2" />
+                  <polyline points="23,7 29,12 23,17" fill="none" stroke="#1C7C96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <button type="button" class="linear-node is-active" data-converge="up" data-stakeholder-id="fiduciary">
+                  <span class="kicker" style="font-size:10px">02 · DATA FIDUCIARY</span>
+                  <div class="linear-node-title">Your Organization</div>
+                  <div class="linear-node-sub">Governs purpose, consent &amp; safeguards</div>
+                  <div class="linear-dataset-tags">
+                    <span>Purpose Control</span><span>Safeguards</span><span>Rights SLA</span>
+                  </div>
+                </button>
+
+                <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true">
+                  <path class="conduit-dash-flow" d="M 2 12 L 28 12" stroke="#C9754D" stroke-width="2.2" />
+                  <polyline points="23,7 29,12 23,17" fill="none" stroke="#C9754D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <button type="button" class="linear-node" data-converge="right" data-stakeholder-id="processor">
+                  <span class="kicker" style="font-size:10px">03 · DATA PROCESSORS</span>
+                  <div class="linear-node-title">Cloud, CRM &amp; Analytics</div>
+                  <div class="linear-node-sub">Processes strictly under Sec. 8(2) DPA</div>
+                  <div class="linear-dataset-tags">
+                    <span>Cloud DB</span><span>CRM Sync</span><span>Analytics</span>
+                  </div>
+                </button>
+              </div>
+              <div class="circuit-readout-strip" id="circuit-readout-strip"></div>
+            </div>
+          </div>
+
+          <!-- STAGE 03: Organizations Assessed Benchmark & Readiness Curve -->
+          <div class="flow-row flow-stage-card">
+            <div class="flow-visual-borderless" data-scrub-parallax="-0.05">
+              <div class="authority-counter-header">
+                <span class="telemetry-live-pill" style="margin-bottom:0"><span class="live-dot live-dot-pulse"></span> ORGANIZATIONS ASSESSED BENCHMARK</span>
+                <span class="authority-hypo-note">Illustrative counter</span>
+              </div>
+
+              <div class="authority-stat-row">
+                <div class="authority-big-num-wrap">
+                  <span class="authority-big-num org-assessed-live">700</span><span class="authority-plus">+</span>
+                </div>
+                <div class="authority-stat-copy">
+                  <strong>Organizations assessed with this tool</strong>
+                  <span>Evaluating privacy readiness across daily channels &amp; breach response controls.</span>
+                </div>
+              </div>
+
+              <svg viewBox="0 0 500 245" width="100%" style="display:block;overflow:visible">
+                <line x1="24" y1="45" x2="476" y2="45" stroke="#ded3c6" stroke-dasharray="4 6" />
+                <line x1="24" y1="100" x2="476" y2="100" stroke="#ded3c6" stroke-dasharray="4 6" />
+                <line x1="24" y1="155" x2="476" y2="155" stroke="#ded3c6" stroke-dasharray="4 6" />
+                <line x1="24" y1="210" x2="476" y2="210" stroke="#d3c5b7" stroke-width="1.5" />
+
+                <!-- Rising Teal & Peach Bar Columns (Breathing Compliance Telemetry) -->
+                <rect class="telemetry-bar" x="44" y="168" width="24" height="42" rx="5" fill="#C9754D" fill-opacity="0.72" />
+                <rect class="telemetry-bar" style="animation-delay:0.25s" x="98" y="150" width="24" height="60" rx="5" fill="#C9754D" fill-opacity="0.82" />
+                <rect class="telemetry-bar" style="animation-delay:0.5s" x="152" y="132" width="24" height="78" rx="5" fill="#7E5B84" fill-opacity="0.78" />
+                <rect class="telemetry-bar" style="animation-delay:0.75s" x="206" y="114" width="24" height="96" rx="5" fill="#1C7C96" fill-opacity="0.76" />
+                <rect class="telemetry-bar" style="animation-delay:1.0s" x="260" y="96" width="24" height="114" rx="5" fill="#1C7C96" fill-opacity="0.84" />
+                <rect class="telemetry-bar" style="animation-delay:1.25s" x="314" y="80" width="24" height="130" rx="5" fill="#1C7C96" fill-opacity="0.90" />
+                <rect class="telemetry-bar" style="animation-delay:1.5s" x="368" y="64" width="24" height="146" rx="5" fill="#166B82" />
+                <rect class="telemetry-bar" style="animation-delay:1.75s" x="422" y="48" width="24" height="162" rx="5" fill="#166B82" />
+
+                <!-- Animated Running Spline Curve -->
+                <path class="telemetry-spline-loop" d="M 56 164 C 120 154, 180 128, 272 90 C 335 66, 390 52, 434 36" fill="none" stroke="#1C7C96" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Radar Ripples on Key Checkpoints -->
+                <circle cx="164" cy="128" r="5" fill="#7E5B84" />
+                <circle class="telemetry-ripple" cx="164" cy="128" r="6" fill="none" stroke="#7E5B84" stroke-width="2" />
+                <circle cx="272" cy="90" r="5" fill="#1C7C96" />
+                <circle class="telemetry-ripple" style="animation-delay:0.8s" cx="272" cy="90" r="6" fill="none" stroke="#1C7C96" stroke-width="2" />
+                <circle cx="434" cy="36" r="6" fill="#C9754D" />
+                <circle class="telemetry-ripple" style="animation-delay:1.6s" cx="434" cy="36" r="6" fill="none" stroke="#C9754D" stroke-width="2.2" />
+
+                <text x="56" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Notice</text>
+                <text x="164" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Consent</text>
+                <text x="272" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Tokenized</text>
+                <text x="380" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">72h SLA</text>
+                <text x="434" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C7C96">94%</text>
+              </svg>
+            </div>
+            <div class="flow-copy" data-scrub-parallax="0.04">
+              <span class="kicker">STAGE 03 &nbsp;·&nbsp; LIVE SAFEGUARDS &amp; AUDIT GRAPH</span>
+              <span class="sircle-mask"><h3 class="sircle-mask-inner">Real-time proof across every control.</h3></span>
+              <p>Continuous consent verification, safeguards across customer records, and 72-hour breach playbooks feed straight into your live organizational score.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE ASSESSMENT STUDIO PREVIEW -->
+      <section class="section-white">
+        <div class="container">
+          <div class="studio-head scroll-reveal">
+            <div>
+              <h2 class="section-h2">One diagnostic.<br />Every gap quantified.</h2>
+              <p style="font-size:17px;color:var(--ink-slate);margin-top:10px;max-width:560px">
+                Plugged directly into your landing flow so prospects and internal teams self-qualify in under 3 minutes.
+              </p>
+            </div>
+            <button type="button" class="btn-pill btn-ink" data-route="assessment">Launch Interactive Tool →</button>
+          </div>
+
+          <div class="studio-card scroll-reveal">
+            <div class="studio-tabs" id="studio-tabs"></div>
+            <div class="studio-grid">
+              <div>
+                <span class="kicker" id="studio-kicker">LIVE QUESTION PREVIEW · SECTION 6(4)</span>
+                <h3 id="studio-question" style="font-size:22px;line-height:1.3;margin-top:8px;font-weight:600;letter-spacing:-0.015em"></h3>
+                <div class="studio-options" id="studio-options"></div>
+              </div>
+
+              <div class="studio-score-box">
+                <div>
+                  <span class="kicker">DYNAMIC SCORE IMPACT</span>
+                  <div class="big-score" id="studio-score-value" style="margin-top:8px">78 / 100</div>
+                  <p id="studio-score-summary" style="font-size:14px;color:var(--ink-slate);margin-top:10px;line-height:1.5"></p>
+                </div>
+                <button type="button" class="btn-pill btn-cobalt" id="studio-continue-btn" style="width:100%">Continue Full 11-Point Assessment →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE I ₹250 CR PENALTY SIRCLE REVERSED GRADIENT CURTAIN SHOWCASE -->
+      <section class="section-grad-reversed sircle-reveal-group">
+        <div class="container scroll-reveal">
+          <span class="kicker" style="color:rgba(255,255,255,0.92);text-shadow:0 1px 8px rgba(19,44,53,0.18)">STATUTORY PENALTY EXPOSURE EXPLAINED · SCHEDULE I</span>
+          <span class="sircle-mask"><h2 class="section-h2 sircle-mask-inner" style="margin-top:10px;max-width:780px;color:#ffffff">Why non-compliance carries up to ₹250 Cr liability.</h2></span>
+          <p class="penalty-explainer">
+            Under <strong>Section 33 &amp; Schedule I of the DPDP Act, 2023</strong>, the Data Protection Board can impose financial penalties per instance of non-compliance—calculated without a revenue-percentage cap. Failure to safeguard stored customer or employee personal records carries the maximum statutory tier.
+          </p>
+
+          <div class="penalty-list" id="penalty-matrix-grid"></div>
+
+          <div class="adjudication-note">
+            <strong>How the Data Protection Board determines penalty quantum (Section 33(2)):</strong> The Board weighs (a) the nature, gravity, and duration of the breach; (b) the type and sensitivity of personal data affected; (c) repetitive nature of default; and (d) whether your organization took proactive mitigation and timely notice steps.
+          </div>
+        </div>
+      </section>
+
+      <!-- BORDERLESS AUDIT VERIFIED GRAPHS & EXECUTIVE PROOF -->
+      <section class="section-cream-clean sircle-reveal-group">
+        <div class="container proof-grid scroll-reveal">
+          <div class="proof-visual-borderless">
+            <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> AUDIT VERIFIED CONTROL BREAKDOWN</span>
+            <div style="display:flex;align-items:center;gap:28px;margin-top:12px;flex-wrap:wrap">
+              <svg class="sircle-untilt" width="146" height="146" viewBox="0 0 146 146">
+                <circle cx="73" cy="73" r="58" fill="none" stroke="#ebdfd3" stroke-width="12" />
+                <circle cx="73" cy="73" r="58" fill="none" stroke="#1C7C96" stroke-width="12" stroke-dasharray="306 365" stroke-linecap="round" transform="rotate(-90 73 73)" />
+                <circle class="ring-shimmer-arc" cx="73" cy="73" r="58" fill="none" stroke="#EBC7B5" stroke-width="12" stroke-dasharray="62 365" stroke-linecap="round" />
+                <text x="73" y="69" text-anchor="middle" font-size="28" font-weight="700" fill="#222328">84%</text>
+                <text x="73" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#5c5f66">VERIFIED</text>
+              </svg>
+
+              <div style="flex:1;min-width:240px">
+                <div style="font-size:20px;font-weight:700;letter-spacing:-0.015em">14 of 17 Controls Audit-Ready</div>
+                <p style="font-size:14px;color:var(--ink-slate);margin-top:4px">Weighted control readiness across your DPDPA governance pillars:</p>
+              </div>
+            </div>
+
+            <div class="audit-metrics-inline">
+              <div class="audit-bar-row">
+                <div class="audit-bar-head"><span>Itemized Notice &amp; Multilingual Access</span><span style="color:var(--cobalt)">92%</span></div>
+                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:92%;background:var(--cobalt)"></div></div>
+              </div>
+              <div class="audit-bar-row">
+                <div class="audit-bar-head"><span>Consent Governance &amp; Withdrawal Parity</span><span style="color:var(--cobalt)">86%</span></div>
+                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:86%;background:#3a8b9b"></div></div>
+              </div>
+              <div class="audit-bar-row">
+                <div class="audit-bar-head"><span>Safeguards &amp; 72h Breach Playbook</span><span style="color:var(--plum)">80%</span></div>
+                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:80%;background:var(--plum)"></div></div>
+              </div>
+              <div class="audit-bar-row">
+                <div class="audit-bar-head"><span>Children’s Gate &amp; SDF DPIA</span><span style="color:var(--amber)">64%</span></div>
+                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:64%;background:var(--amber)"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sircle-dash-v" aria-hidden="true"></div>
+
+          <div class="proof-list">
+            <span class="sircle-mask"><h2 class="section-h2 sircle-mask-inner">Legal rigor.<br />Engineering speed.</h2></span>
+            <div class="proof-item">
+              <h4>Every personal dataset mapped &amp; verified</h4>
+              <p>Connect Website, WhatsApp, App, and Support streams straight to Schedule I exposure controls without static boilerplate.</p>
+            </div>
+            <div class="proof-item">
+              <h4>Built for mass-email outreach conversion</h4>
+              <p>Turn cold executive clicks into interactive self-assessments that qualify urgency and route straight to your advisory desk.</p>
+            </div>
+            <div class="proof-item">
+              <h4>Plug in your custom assessment schema</h4>
+              <p>Share your compliance questionnaire file and the Readiness Diagnostic adapts instantly to your exact scoring logic.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES, BLOG & EXPLICIT TERMS / PRIVACY POLICY HUB -->
+      <section class="section-alabaster" id="home-resources-blog-hub">
+        <div class="container scroll-reveal">
+          <div class="hub-grid">
+            <div class="hub-col">
+              <span class="kicker">RESOURCES LIBRARY</span>
+              <h3>The 2026 DPDPA Playbook, Templates &amp; Runbooks.</h3>
+              <p style="font-size:15px;color:var(--ink-slate);line-height:1.55">
+                Download Schedule VIII multilingual notice kits, 72-hour breach checklists, and OpenAPI Consent Manager specs.
+              </p>
+              <button type="button" class="btn-pill btn-outline" data-route="resources">Explore All Resources →</button>
+            </div>
+
+            <div class="hub-col">
+              <span class="kicker">FROM THE COMPLIANCE BLOG</span>
+              <h3 style="font-family:var(--font-serif);font-size:31px;font-weight:500">Why Consent Fatigue Is Your Biggest Schedule I Liability.</h3>
+              <p style="font-size:15px;color:var(--ink-slate);line-height:1.55">
+                Legal &amp; engineering analyses on Consent Managers, Section 10 SDF governance, and cross-border compliance.
+              </p>
+              <button type="button" class="btn-pill btn-outline" data-route="blog">Read Insights Blog →</button>
+            </div>
+          </div>
+
+          <div class="hub-legal-bar">
+            <div>
+              <span class="kicker">STATUTORY DISCLOSURES &amp; GOVERNANCE</span>
+              <p style="font-size:14px;color:var(--ink-slate);margin-top:4px">
+                Transparent privacy notice, data retention schedule, Grievance Officer contact, and platform terms of service.
+              </p>
+            </div>
+            <div class="legal-ref-pills">
+              <button type="button" class="btn-pill btn-outline btn-sm" data-route="privacy">Privacy Policy →</button>
+              <button type="button" class="btn-pill btn-outline btn-sm" data-route="terms">Terms of Service →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATUTORY FAQ ACCORDION -->
+      <section class="section-white">
+        <div class="container scroll-reveal">
+          <div style="text-align:center;max-width:720px;margin:0 auto">
+            <span class="kicker">FREQUENT QUESTIONS</span>
+            <h2 class="section-h2" style="margin-top:8px">Clarity for Legal, Security &amp; Boards.</h2>
+          </div>
+          <div class="faq-list" id="home-faq-list"></div>
+        </div>
+      </section>
+
+      <!-- HOME SCREEN BOTTOM CONTACT US SIRCLE GRADIENT BAND (CONVERGING SPLIT) -->
+      <section class="section-grad-contact sircle-reveal-group" id="home-contact-section">
+        <div class="container contact-split scroll-reveal">
+          <div class="contact-left" data-converge="left">
+            <span class="kicker">DIRECT ADVISORY DESK</span>
+            <span class="sircle-mask"><h2 class="section-h2 sircle-mask-inner">Speak directly with our DPDPA specialists.</h2></span>
+            <p style="font-size:17px;line-height:1.55;color:rgba(255,255,255,0.9)">
+              Want to embed your compliance assessment tool into your domain, schedule an organization-wide gap audit, or review Significant Data Fiduciary criteria? Submit your query right here.
+            </p>
+            <div class="contact-meta-list">
+              <div class="contact-meta-row">
+                <span class="kicker" style="color:var(--ink-muted)">DIRECT EMAIL</span>
+                <strong>advisory@dpdpacompliance.in</strong>
+              </div>
+              <div class="contact-meta-row">
+                <span class="kicker" style="color:var(--ink-muted)">JURISDICTION HUBS</span>
+                <strong>Mumbai &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; New Delhi</strong>
+              </div>
+              <div class="contact-meta-row">
+                <span class="kicker" style="color:var(--ink-muted)">RESPONSE SLA</span>
+                <strong>Under 4 Business Hours</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card" id="home-contact-form" data-converge="right" novalidate>
+            <h3 style="font-size:24px;font-weight:700;letter-spacing:-0.02em">Submit Your Compliance Query</h3>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="hc-name">Full Name *</label>
+                <input class="field-input" id="hc-name" name="fullName" type="text" placeholder="e.g. Ananya Sharma" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="hc-email">Work Email *</label>
+                <input class="field-input" id="hc-email" name="workEmail" type="email" placeholder="ananya@enterprise.in" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="hc-org">Organization &amp; Industry</label>
+              <input class="field-input" id="hc-org" name="organization" type="text" placeholder="e.g. FinTech / SaaS / Healthcare" />
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Your Role</span>
+              <div class="pill-select-group">
+                <button type="button" class="pill-select is-selected" data-role-pill>General Counsel</button>
+                <button type="button" class="pill-select" data-role-pill>DPO / Privacy</button>
+                <button type="button" class="pill-select" data-role-pill>CISO / Engineering</button>
+                <button type="button" class="pill-select" data-role-pill>Founder / Exec</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">How Can We Help?</span>
+              <div class="pill-select-group">
+                <button type="button" class="pill-select is-selected" data-topic-pill>Assessment Tool Demo</button>
+                <button type="button" class="pill-select" data-topic-pill>Gap Audit</button>
+                <button type="button" class="pill-select" data-topic-pill>SDF Readiness</button>
+                <button type="button" class="pill-select" data-topic-pill>Custom Plug-In</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="hc-query">Your Query or Compliance Context *</label>
+              <textarea class="field-textarea" id="hc-query" name="queryText" placeholder="Tell us about your organization's data footprint, timeline, or assessment goals..." required></textarea>
+            </div>
+
+            <label class="consent-check-label">
+              <input type="checkbox" name="consentCheck" checked />
+              <span>I consent to DPDPA Compliance processing this inquiry solely to respond to my request (<button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button> &amp; <button type="button" class="text-link-btn" data-route="terms">Terms</button>).</span>
+            </label>
+
+            <div data-form-status style="display:none;background:var(--emerald-soft);color:var(--emerald);padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.45"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px">
+              <span style="font-size:12px;color:var(--ink-muted)">Encrypted in transit &nbsp;·&nbsp; Zero third-party sharing</span>
+              <button type="submit" class="btn-pill btn-peach">Submit Inquiry →</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: FULL INTERACTIVE ASSESSMENT TOOL                         -->
+    <!-- ================================================================ -->
+    <div id="view-assessment" class="view-hidden">
+      <section class="section-alabaster ra-shell" data-screen="details">
+        <div class="container">
+          <header class="ra-head no-print">
+            <div class="ra-head-copy">
+              <span class="kicker">Self-assessment · DPDP Act, 2023 · DPDP Rules, 2025</span>
+              <h1 class="section-h2 ra-h1">DPDPA Readiness Review.</h1>
+              <p class="ra-lede">Eleven control areas drawn from the Act and the Rules. About six minutes to complete, with an eight-page readiness report covering your score, risk exposure, findings and a prioritised action plan.</p>
+            </div>
+            <ol class="ra-stepper" id="ra-stepper" aria-label="Progress">
+              <li class="is-on" data-step="1"><b>1</b><span>Organisation</span></li>
+              <li data-step="2"><b>2</b><span>Review</span></li>
+              <li data-step="3"><b>3</b><span>Report</span></li>
+            </ol>
+          </header>
+
+          <!-- STEP 1: ORGANISATION DETAILS -->
+          <div class="ra-screen is-active" id="ra-s-details" aria-labelledby="ra-h-details">
+            <form class="form-card ra-form" id="ra-form" novalidate>
+              <div>
+                <h2 class="ra-form-h" id="ra-h-details">Organisation details</h2>
+                <p class="ra-form-sub">Your organisation's name appears on the cover of your report.</p>
+              </div>
+              <div class="ra-fgrid">
+                <div class="field-group ra-field" data-f="name"><label class="field-label" for="ra-f-name">Your name</label><input class="field-input" id="ra-f-name" autocomplete="name" maxlength="80" required /><p class="ra-err" id="ra-e-name"></p></div>
+                <div class="field-group ra-field" data-f="designation"><label class="field-label" for="ra-f-desig">Designation <span class="ra-opt-l">Optional</span></label><input class="field-input" id="ra-f-desig" autocomplete="organization-title" maxlength="80" /></div>
+                <div class="field-group ra-field" data-f="email"><label class="field-label" for="ra-f-email">Work email</label><input class="field-input" id="ra-f-email" type="email" autocomplete="email" maxlength="120" required /><p class="ra-hint" id="ra-h-email">A work email gets a faster response.</p><p class="ra-err" id="ra-e-email"></p></div>
+                <div class="field-group ra-field" data-f="company"><label class="field-label" for="ra-f-company">Organisation name</label><input class="field-input" id="ra-f-company" autocomplete="organization" maxlength="120" required /><p class="ra-err" id="ra-e-company"></p></div>
+                <div class="field-group ra-field" data-f="website"><label class="field-label" for="ra-f-website">Website <span class="ra-opt-l">Optional</span></label><input class="field-input" id="ra-f-website" type="text" inputmode="url" autocomplete="url" maxlength="200" /></div>
+                <div class="field-group ra-field ra-span2" data-f="employees"><span class="field-label" id="ra-l-emp">Number of employees</span><div class="pill-select-group" role="radiogroup" aria-labelledby="ra-l-emp" id="ra-f-emp"></div><p class="ra-err" id="ra-e-employees"></p></div>
+                <div class="field-group ra-field ra-span2" data-f="india"><span class="field-label" id="ra-l-india">Presence in India <span class="ra-opt-l">Tick all that apply</span></span><div class="ra-rcards" role="group" aria-labelledby="ra-l-india" id="ra-f-india"></div><p class="ra-note-inline" id="ra-n-india">The DPDP Act may not apply to you. You can still take the assessment as a benchmark.</p><p class="ra-err" id="ra-e-india"></p></div>
+                <input class="ra-hp" type="text" name="company_fax" id="ra-f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              </div>
+              <div class="ra-notice" id="ra-notice"></div>
+              <div class="ra-consents" data-f="consent">
+                <label class="consent-check-label" id="ra-c-report-wrap"><input type="checkbox" id="ra-c-report" /><span id="ra-c-report-l"></span></label>
+                <p class="ra-err" id="ra-e-consent"></p>
+                <label class="consent-check-label" id="ra-c-mkt-wrap"><input type="checkbox" id="ra-c-mkt" /><span><em>Optional.</em> Send me occasional updates on the DPDP Act. Not required for the report.</span></label>
+              </div>
+              <p class="ra-form-miss" id="ra-form-miss" role="alert" hidden></p>
+              <div class="ra-form-actions">
+                <button type="button" class="btn-pill btn-outline" data-route="home">Back</button>
+                <button type="submit" class="btn-pill btn-cobalt is-disabled" id="ra-submit" aria-disabled="true">Continue to the review →</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: QUESTIONNAIRE -->
+          <div class="ra-screen" id="ra-s-quiz" aria-label="DPDPA readiness review questionnaire">
+            <div class="assess-grid ra-quiz-grid">
+              <div class="assess-card ra-quiz-card" id="ra-quiz"></div>
+              <aside class="assess-card ra-aside">
+                <span class="kicker">Review progress</span>
+                <p class="ra-aside-count" id="ra-aside-count"></p>
+                <div class="progress-track"><div class="progress-fill" id="ra-progress" style="width:0%"></div></div>
+                <ol class="ra-areas" id="ra-areas"></ol>
+                <p class="ra-aside-note">Scored areas are weighted by penalty exposure. Two areas apply only where relevant to your organisation.</p>
+              </aside>
+            </div>
+            <p class="ra-sr" id="ra-q-live" aria-live="polite"></p>
+          </div>
+
+          <!-- ANALYSING -->
+          <div class="ra-screen" id="ra-s-analysing" aria-live="polite">
+            <div class="assess-card ra-an" id="ra-an">
+              <span class="kicker">Compiling your readiness report</span>
+              <div class="ra-an-pct"><span id="ra-an-pct">0</span><small>%</small></div>
+              <div class="progress-track"><div class="progress-fill ra-an-bar" id="ra-an-bar"></div></div>
+              <ul class="ra-an-lines" id="ra-an-lines">
+                <li><span class="ra-ck"></span>Mapping responses to the provisions of the Act</li>
+                <li><span class="ra-ck"></span>Testing controls against the DPDP Rules, 2025</li>
+                <li><span class="ra-ck"></span>Rating risk and penalty exposure</li>
+              </ul>
+              <div class="ra-an-reveal">
+                <span class="kicker">Overall readiness score</span>
+                <div class="ra-an-score"><span id="ra-an-score">0</span><small>/100</small></div>
+                <span class="ra-band" id="ra-an-band"></span>
+                <p class="ra-an-sub" id="ra-an-sub"></p>
+              </div>
+              <button type="button" class="ra-an-skip" id="ra-an-skip">Skip</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: REPORT -->
+          <div class="ra-screen" id="ra-s-report" aria-label="DPDPA compliance readiness report">
+            <div class="ra-toolbar no-print">
+              <nav class="ra-secnav" id="ra-secnav" aria-label="Report sections">
+                <button type="button" class="pill-select is-selected" data-t="rp-cover">Cover</button>
+                <button type="button" class="pill-select" data-t="rp-summary">Summary</button>
+                <button type="button" class="pill-select" data-t="rp-risk">Risk</button>
+                <button type="button" class="pill-select" data-t="rp-findings">Findings</button>
+                <button type="button" class="pill-select" data-t="rp-actions">Actions</button>
+                <button type="button" class="pill-select" data-t="rp-roadmap">Roadmap</button>
+                <button type="button" class="pill-select" data-t="rp-next">Next steps</button>
+              </nav>
+              <div class="ra-actions">
+                <button type="button" class="btn-pill btn-cobalt btn-sm" id="ra-pdf">Download PDF</button>
+                <button type="button" class="btn-pill btn-outline btn-sm" id="ra-book">Request a consultation</button>
+                <button type="button" class="btn-pill btn-outline btn-sm" id="ra-retake">Retake</button>
+              </div>
+            </div>
+            <div class="ra-report" id="ra-report"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 3: RESOURCES                                                -->
+    <!-- ================================================================ -->
+    <div id="view-resources" class="view-hidden">
+      <section class="section-alabaster" style="padding:72px 40px">
+        <div class="container proof-grid">
+          <div>
+            <span class="kicker">FEATURED PLAYBOOK &nbsp;·&nbsp; 2026 EDITION</span>
+            <h1 class="section-h2" style="margin-top:10px">Everything required to operationalize DPDP.</h1>
+            <p style="font-size:17px;color:var(--ink-slate);margin-top:14px;line-height:1.55">
+              Practical templates, Schedule VIII notice drafts, engineering schemas, and board checklists crafted by privacy counsel and security architects.
+            </p>
+            <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+              <button type="button" class="btn-pill btn-cobalt" id="resources-playbook-btn">Download Full Playbook →</button>
+              <button type="button" class="btn-pill btn-outline" data-route="terms">Terms of Use</button>
+              <button type="button" class="btn-pill btn-outline" data-route="privacy">Privacy Policy</button>
+            </div>
+          </div>
+          <div class="proof-visual-borderless">
+            <img src="./assets/audit.png" alt="DPDPA Compliance Framework Playbook Visual" style="width:100%;max-height:340px;object-fit:contain" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section-white">
+        <div class="container">
+          <div class="pill-select-group" id="resources-filter-bar"></div>
+          <div class="resource-list" id="resources-directory-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 4: BLOG                                                     -->
+    <!-- ================================================================ -->
+    <div id="view-blog" class="view-hidden">
+      <section class="section-white">
+        <div class="container">
+          <span class="kicker">INSIGHTS &amp; ANALYSIS</span>
+          <h1 class="section-h2" style="margin-top:10px;max-width:780px">Sharp thinking on DPDPA compliance &amp; data trust.</h1>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 44px">
+            <div class="pill-select-group" id="blog-topic-bar"></div>
+            <div style="display:flex;gap:10px;font-size:13px">
+              <button type="button" class="text-link-btn" data-route="privacy">Privacy Policy</button>
+              <span style="color:var(--border-hairline)">|</span>
+              <button type="button" class="text-link-btn" data-route="terms">Terms &amp; Editorial Notice</button>
+            </div>
+          </div>
+
+          <div class="blog-featured" id="blog-featured-slot"></div>
+          <div class="blog-grid" id="blog-cards-grid"></div>
+
+          <form class="studio-card" id="blog-newsletter-form" style="margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+            <div>
+              <h3 style="font-size:22px;font-weight:700">Stay ahead of DPDP Rules &amp; enforcement milestones.</h3>
+              <p style="font-size:15px;color:var(--ink-slate)">One monthly legal-tech briefing. Zero fluff.</p>
+            </div>
+            <div class="email-capsule" style="max-width:440px;background:#ffffff">
+              <input id="blog-newsletter-input" type="email" placeholder="name@organization.com" aria-label="Newsletter email" />
+              <button type="submit" class="btn-pill btn-cobalt btn-sm">Subscribe →</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 5: CONTACT US                                               -->
+    <!-- ================================================================ -->
+    <div id="view-contact" class="view-hidden">
+      <section class="section-alabaster">
+        <div class="container contact-split">
+          <div class="contact-left">
+            <span class="kicker">DIRECT ADVISORY DESK</span>
+            <h1 class="section-h2">Speak directly with our DPDPA specialists.</h1>
+            <p style="font-size:17px;line-height:1.55;color:var(--ink-slate)">
+              Planning an enterprise assessment rollout, gap audit, or Significant Data Fiduciary review? Receive a tailored response within 4 business hours.
+            </p>
+            <div class="contact-meta-list">
+              <div class="contact-meta-row"><span class="kicker" style="color:var(--ink-muted)">DIRECT EMAIL</span><strong>advisory@dpdpacompliance.in</strong></div>
+              <div class="contact-meta-row"><span class="kicker" style="color:var(--ink-muted)">OFFICES</span><strong>Mumbai · Bengaluru · New Delhi</strong></div>
+              <div class="contact-meta-row"><span class="kicker" style="color:var(--ink-muted)">RESPONSE SLA</span><strong>Under 4 Business Hours</strong></div>
+            </div>
+          </div>
+
+          <form class="form-card" id="page-contact-form" novalidate>
+            <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.02em">Submit Your Compliance Query</h2>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="pc-name">Full Name *</label>
+                <input class="field-input" id="pc-name" name="fullName" type="text" placeholder="e.g. Ananya Sharma" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pc-email">Work Email *</label>
+                <input class="field-input" id="pc-email" name="workEmail" type="email" placeholder="ananya@enterprise.in" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pc-org">Organization &amp; Industry</label>
+              <input class="field-input" id="pc-org" name="organization" type="text" placeholder="e.g. FinTech / SaaS / Healthcare" />
+            </div>
+            <div class="field-group">
+              <span class="field-label">Your Role</span>
+              <div class="pill-select-group">
+                <button type="button" class="pill-select is-selected" data-role-pill>General Counsel</button>
+                <button type="button" class="pill-select" data-role-pill>DPO / Privacy</button>
+                <button type="button" class="pill-select" data-role-pill>CISO / Engineering</button>
+                <button type="button" class="pill-select" data-role-pill>Founder / Exec</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">How Can We Help?</span>
+              <div class="pill-select-group">
+                <button type="button" class="pill-select is-selected" data-topic-pill>Assessment Tool Demo</button>
+                <button type="button" class="pill-select" data-topic-pill>Gap Audit</button>
+                <button type="button" class="pill-select" data-topic-pill>SDF Readiness</button>
+                <button type="button" class="pill-select" data-topic-pill>Custom Plug-In</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pc-query">Your Query or Compliance Context *</label>
+              <textarea class="field-textarea" id="pc-query" name="queryText" placeholder="Tell us about your organization's data footprint, timeline, or assessment goals..." required></textarea>
+            </div>
+            <label class="consent-check-label">
+              <input type="checkbox" name="consentCheck" checked />
+              <span>I consent to DPDPA Compliance processing this inquiry solely to respond to my request (<button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button>).</span>
+            </label>
+            <div data-form-status style="display:none;background:var(--emerald-soft);color:var(--emerald);padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.45"></div>
+            <button type="submit" class="btn-pill btn-cobalt" style="align-self:flex-end">Submit Inquiry →</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 6: PRIVACY POLICY (DPDP ACT SEC. 5 ITEMIZED NOTICE)         -->
+    <!-- ================================================================ -->
+    <div id="view-privacy" class="view-hidden">
+      <section class="section-white">
+        <div class="legal-article">
+          <span class="kicker">PRIVACY NOTICE &amp; GOVERNANCE</span>
+          <h1 class="section-h2">Privacy Policy — DPDPA Compliance</h1>
+          <p style="font-size:15px;color:var(--ink-slate)">Effective Date: December 2026 &nbsp;·&nbsp; Aligned with the Digital Personal Data Protection Act, 2023 (No. 22 of 2023)</p>
+
+          <div class="legal-block">
+            <h3>1. Personal Data Collected &amp; Purpose Specification</h3>
+            <p>When you run our Compliance Readiness Assessment or submit an advisory inquiry, we collect only the name, work email, organization context, and assessment inputs you explicitly enter—solely for generating your readiness scorecard and responding to your inquiry.</p>
+          </div>
+          <div class="legal-block">
+            <h3>2. Affirmative Consent &amp; Withdrawal Parity (Section 6)</h3>
+            <p>Processing is grounded in your clear affirmative action. You may withdraw consent, request correction, or demand erasure at any time by writing to <strong>grievance@dpdpacompliance.in</strong> with zero friction or penalty.</p>
+          </div>
+          <div class="legal-block">
+            <h3>3. Data Principal Rights &amp; Grievance Redressal (Sections 12–14)</h3>
+            <p>You hold statutory rights to access summaries of processed personal data, request erasure once the specified purpose is served, nominate an individual under Section 14, and receive grievance resolution prior to approaching the Data Protection Board of India.</p>
+          </div>
+          <div style="display:flex;gap:12px;padding-top:12px">
+            <button type="button" class="btn-pill btn-outline btn-sm" data-route="terms">View Terms of Service →</button>
+            <button type="button" class="btn-pill btn-cobalt btn-sm" data-route="home">Return to Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 7: TERMS OF SERVICE                                         -->
+    <!-- ================================================================ -->
+    <div id="view-terms" class="view-hidden">
+      <section class="section-white">
+        <div class="legal-article">
+          <span class="kicker">PLATFORM GOVERNANCE &amp; TERMS</span>
+          <h1 class="section-h2">Terms of Service — DPDPA Compliance</h1>
+          <p style="font-size:15px;color:var(--ink-slate)">Last Updated: December 2026 &nbsp;·&nbsp; Governing Law: Republic of India</p>
+
+          <div class="legal-block">
+            <h3>1. Scope of Readiness Diagnostic &amp; Advisory Resources</h3>
+            <p>The DPDPA Compliance readiness tool, checklists, Schedule VIII notice drafts, and editorial briefings are provided as structured compliance engineering and operational readiness benchmarks. Automated outputs do not substitute for formal legal representation before the Data Protection Board of India.</p>
+          </div>
+          <div class="legal-block">
+            <h3>2. Independent Private Entity Notice</h3>
+            <p>DPDPA Compliance operates independently and is not an official agency or portal of the Government of India, MeitY, or the Data Protection Board of India. Statutory references to Act No. 22 of 2023 and national symbols indicate Republic of India regulatory alignment only.</p>
+          </div>
+          <div class="legal-block">
+            <h3>3. Intellectual Property &amp; Acceptable Use</h3>
+            <p>Organizations participating in our assessment may export and share scorecards internally with executive boards and counsel. Automated scraping or unauthorized redistribution of proprietary templates is prohibited.</p>
+          </div>
+          <div style="display:flex;gap:12px;padding-top:12px">
+            <button type="button" class="btn-pill btn-outline btn-sm" data-route="privacy">View Privacy Policy →</button>
+            <button type="button" class="btn-pill btn-cobalt btn-sm" data-route="home">Return to Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="./assets/ashok-stambh.png" alt="Ashok Stambh" style="height:22px;width:auto" />
+        <img src="./assets/shield.svg" alt="" width="24" height="24" />
+        <span style="font-weight:700;font-size:15px">DPDPA Compliance</span>
+        <img class="brand-tiranga" src="./assets/tiranga.png" alt="Indian National Flag" style="width:24px;height:16px" />
+      </div>
+
+      <div class="footer-links">
+        <button type="button" class="footer-link" data-route="home">Overview</button>
+        <button type="button" class="footer-link" data-route="assessment">Assessment Tool</button>
+        <button type="button" class="footer-link" data-route="resources">Resources</button>
+        <button type="button" class="footer-link" data-route="blog">Blog</button>
+        <button type="button" class="footer-link" data-route="privacy">Privacy Policy</button>
+        <button type="button" class="footer-link" data-route="terms">Terms of Use</button>
+        <button type="button" class="footer-link" data-route="contact">Contact Us</button>
+      </div>
+    </div>
+
+    <div class="footer-disclaimer">
+      <span>© 2026 DPDPA Compliance · Crafted with <span class="footer-heart-pulse" aria-hidden="true">♥</span> · Digital Personal Data Protection Act, 2023 Readiness Platform.</span>
+      <span>Independent private compliance platform; not affiliated with or an official portal of the Government of India or Data Protection Board of India.</span>
+    </div>
+  </footer>
+
+  <!-- BLOG ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+        <span class="kicker" id="modal-article-meta">ESSAY</span>
+        <button type="button" class="btn-pill btn-outline btn-sm" id="modal-close-btn">Close</button>
+      </div>
+      <h2 id="modal-article-title" style="font-family:var(--font-serif);font-size:34px;line-height:1.14;margin-bottom:20px"></h2>
+      <div id="modal-article-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="global-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+/* Webflow Sircle-Inspired Motion Choreography, Curtain Scrubbing & Looping Data Visuals */
+
+/* Custom Warm Peach Scrollbar (Sircle Style) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ebc7b5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #dea98f;
+}
+
+@keyframes wordRiseBlur {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes livePulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(28, 124, 150, 0.45);
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+    box-shadow: 0 0 0 8px rgba(28, 124, 150, 0);
+  }
+}
+
+@keyframes flowConduitDash {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes radarRipple {
+  0% {
+    r: 4;
+    opacity: 0.85;
+  }
+  100% {
+    r: 18;
+    opacity: 0;
+  }
+}
+
+@keyframes barBreathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.86);
+  }
+}
+
+@keyframes splineDrawLoop {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 0.35;
+  }
+  28% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  84% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -620;
+    opacity: 0.35;
+  }
+}
+
+@keyframes ringSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes packetFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+/* Falling Digits: Scroll-Triggered Waterfall + Live Second Tick Drop */
+@keyframes clockScrollFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.92);
+    filter: blur(5px);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes digitTickDrop {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-72%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(6%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stage 01 Kinetic Crazy Pop-Up Choreography */
+@keyframes exposureCrazyPop {
+  0% {
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(0.76) rotate(-2deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1.16) rotate(1.8deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(0.96) rotate(-0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(0deg);
+  }
+}
+
+@keyframes popupHaloWave {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes corePulseRing {
+  0% {
+    r: 58;
+    opacity: 0.45;
+  }
+  100% {
+    r: 170;
+    opacity: 0;
+  }
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+}
+
+/* Sircle Masked Typography & Section Reveals */
+.stagger-word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordRiseBlur 0.65s var(--ease-apple) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.reveal-hero-item {
+  opacity: 0;
+  animation: fadeSlideUp 0.65s var(--ease-apple) forwards;
+}
+
+.scroll-reveal,
+.flow-stage-card {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.975);
+  transition: opacity 0.78s var(--ease-apple), transform 0.78s var(--ease-apple);
+}
+
+.scroll-reveal.is-visible,
+.flow-stage-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Masked Slide-Out Headlines (Sircle Section 3 & 4 Reveal Effect) */
+.sircle-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.sircle-mask-inner {
+  display: block;
+  transform: translate3d(0, -108%, 0);
+  opacity: 0;
+  transition: transform 0.82s var(--ease-apple), opacity 0.55s ease;
+}
+
+.is-visible .sircle-mask-inner,
+.scroll-reveal.is-visible .sircle-mask-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Sircle Pop-Scale & Un-Tilt Card / Ring Reveal (0.9->1.0 & -10deg->0deg) */
+.sircle-card-pop {
+  opacity: 0;
+  transform: scale3d(0.88, 0.88, 1) translateY(20px);
+  transition: transform 0.75s var(--ease-apple), opacity 0.65s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.is-visible .sircle-card-pop,
+.scroll-reveal.is-visible .sircle-card-pop {
+  opacity: 1;
+  transform: scale3d(1, 1, 1) translateY(0);
+}
+
+.sircle-card-pop:nth-child(1) { transition-delay: 0.05s; }
+.sircle-card-pop:nth-child(2) { transition-delay: 0.14s; }
+.sircle-card-pop:nth-child(3) { transition-delay: 0.23s; }
+.sircle-card-pop:nth-child(4) { transition-delay: 0.32s; }
+
+.sircle-untilt {
+  opacity: 0;
+  transform: scale3d(0.72, 0.72, 1) rotateZ(-10deg);
+  transition: transform 0.88s var(--ease-apple), opacity 0.6s ease;
+}
+
+.is-visible .sircle-untilt {
+  opacity: 1;
+  transform: scale3d(1, 1, 1) rotateZ(0deg);
+}
+
+/* Multi-Axis Converging Entrance (Sircle Section 5) */
+[data-converge="left"] {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+  transition: transform 0.82s var(--ease-apple), opacity 0.65s ease;
+}
+
+[data-converge="right"] {
+  opacity: 0;
+  transform: translate3d(44px, 0, 0);
+  transition: transform 0.82s var(--ease-apple), opacity 0.65s ease;
+}
+
+[data-converge="up"] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.95);
+  transition: transform 0.82s var(--ease-apple), opacity 0.65s ease;
+}
+
+.is-visible [data-converge="left"],
+.is-visible [data-converge="right"],
+.is-visible [data-converge="up"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Dashed Separator Draw-In & Audit Progress Fill */
+.sircle-dash-v {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.95s var(--ease-apple);
+}
+
+.is-visible .sircle-dash-v {
+  transform: scaleY(1);
+}
+
+.audit-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.05s var(--ease-apple);
+}
+
+.is-visible .audit-bar-fill {
+  transform: scaleX(1);
+}
+
+.audit-bar-row:nth-child(1) .audit-bar-fill { transition-delay: 0.1s; }
+.audit-bar-row:nth-child(2) .audit-bar-fill { transition-delay: 0.22s; }
+.audit-bar-row:nth-child(3) .audit-bar-fill { transition-delay: 0.34s; }
+.audit-bar-row:nth-child(4) .audit-bar-fill { transition-delay: 0.46s; }
+
+/* Continuous Scroll-Scrubbed Parallax Hooks */
+.scrub-sheet {
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.scrub-parallax {
+  will-change: transform;
+}
+
+.clock-band .clock-unit {
+  opacity: 0;
+  transform: translateY(-48px);
+}
+
+.clock-band.is-visible .clock-unit {
+  animation: clockScrollFall 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.clock-band.is-visible .clock-unit:nth-child(1) { animation-delay: 0.04s; }
+.clock-band.is-visible .clock-unit:nth-child(2) { animation-delay: 0.14s; }
+.clock-band.is-visible .clock-unit:nth-child(3) { animation-delay: 0.24s; }
+.clock-band.is-visible .clock-unit:nth-child(4) { animation-delay: 0.34s; }
+
+.clock-num.is-tick-falling {
+  animation: digitTickDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popup-node.is-popping {
+  animation: exposureCrazyPop 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  z-index: 8;
+}
+
+.popup-node.is-popping::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 16px;
+  border: 2px solid var(--pop-color, var(--cobalt));
+  animation: popupHaloWave 0.85s ease-out forwards;
+  pointer-events: none;
+}
+
+.core-radar-wave {
+  animation: corePulseRing 3.2s ease-out infinite;
+}
+
+.live-dot-pulse {
+  animation: livePulseDot 2.2s ease-in-out infinite;
+}
+
+.conduit-dash-flow {
+  stroke-dasharray: 10 12;
+  animation: flowConduitDash 3.6s linear infinite;
+}
+
+.telemetry-spline-loop {
+  stroke-dasharray: 620;
+  animation: splineDrawLoop 6.2s var(--ease-apple) infinite;
+}
+
+.telemetry-ripple {
+  animation: radarRipple 2.4s ease-out infinite;
+}
+
+.telemetry-bar {
+  transform-origin: bottom center;
+  animation: barBreathe 3.2s ease-in-out infinite;
+}
+
+.ring-shimmer-arc {
+  transform-origin: center;
+  animation: ringSweep 9s linear infinite;
+}
+
+.packet-chip-float {
+  animation: packetFloat 3.4s ease-in-out infinite;
+}
+
+.footer-heart-pulse {
+  display: inline-block;
+  color: var(--cobalt);
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-word,
+  .reveal-hero-item,
+  .live-dot-pulse,
+  .conduit-dash-flow,
+  .telemetry-spline-loop,
+  .telemetry-ripple,
+  .telemetry-bar,
+  .ring-shimmer-arc,
+  .packet-chip-float,
+  .clock-band .clock-unit,
+  .clock-num.is-tick-falling,
+  .popup-node.is-popping,
+  .popup-node.is-popping::after,
+  .core-radar-wave,
+  .footer-heart-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .scroll-reveal,
+  .flow-stage-card,
+  .sircle-mask-inner,
+  .sircle-card-pop,
+  .sircle-untilt,
+  [data-converge],
+  .sircle-dash-v,
+  .audit-bar-fill {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
