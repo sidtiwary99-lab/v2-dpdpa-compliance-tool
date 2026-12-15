@@ -843,7 +843,7 @@
           <h1 class="section-h2" style="margin-top:10px;max-width:780px">Sharp thinking on DPDPA compliance &amp; data trust.</h1>
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 44px">
-            <div class="pill-select-group" id="blog-topic-bar"></div>
+            <div class="pill-select-group" id="blog-topic-bar" role="group" aria-label="Filter articles by topic"></div>
             <div style="display:flex;gap:10px;font-size:13px">
               <button type="button" class="text-link-btn" data-route="privacy">Privacy Notice</button>
               <span style="color:var(--border-hairline)">|</span>
@@ -1467,18 +1467,6 @@
       <span>Grievance Officer: <a class="footer-mail" href="mailto:wtamahendra@gmail.com">wtamahendra@gmail.com</a></span>
     </div>
   </footer>
-
-  <!-- BLOG ARTICLE READER MODAL -->
-  <div class="modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-        <span class="kicker" id="modal-article-meta">ESSAY</span>
-        <button type="button" class="btn-pill btn-outline btn-sm" id="modal-close-btn">Close</button>
-      </div>
-      <h2 id="modal-article-title" style="font-family:var(--font-serif);font-size:34px;line-height:1.14;margin-bottom:20px"></h2>
-      <div id="modal-article-body"></div>
-    </div>
-  </div>
 
   <div class="toast" id="global-toast" role="status" aria-live="polite"></div>
 

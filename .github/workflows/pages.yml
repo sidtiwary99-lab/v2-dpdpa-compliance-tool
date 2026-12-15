@@ -1,11 +1,17 @@
-# Publishes the website to GitHub Pages on every push to main.
-# tools/build-site.ps1 turns index.html into one page per section (/assessment/, /blog/ ...),
-# plus sitemap.xml and 404.html, and this workflow deploys the result.
+# Publishes the website to GitHub Pages.
+# tools/build-site.ps1 turns index.html into one page per section (/assessment/, /blog/ ...) and
+# content/blog/*.md into one page per article, plus sitemap.xml, blog/feed.xml and 404.html;
+# this workflow deploys the result.
+#
+# It runs on every push to main (including articles saved from /admin) and once a day just after
+# midnight India time, so articles scheduled for a future date go live on that date.
 name: Publish website
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '35 18 * * *'   # 00:05 IST
   workflow_dispatch:
 
 permissions:

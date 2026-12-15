@@ -1,4 +1,4 @@
-import { PENALTY_MATRIX, RESOURCES_DATA, BLOG_ARTICLES, FAQ_ITEMS } from './data.js';
+import { PENALTY_MATRIX, RESOURCES_DATA, FAQ_ITEMS } from './data.js';
 import {
   initHeroTextStagger,
   initScrollReveals,
@@ -155,64 +155,43 @@ function renderResources(filterCat = 'All Resources') {
   });
 }
 
-function openArticleModal(article) {
-  const modal = document.getElementById('article-modal');
-  const titleEl = document.getElementById('modal-article-title');
-  const metaEl = document.getElementById('modal-article-meta');
-  const bodyEl = document.getElementById('modal-article-body');
-  if (!modal || !titleEl || !bodyEl) return;
-
-  metaEl.textContent = article.meta;
-  titleEl.textContent = article.title;
-  bodyEl.innerHTML = article.body.map((p) => `<p style="font-size:16px;line-height:1.68;color:var(--ink-slate);margin-bottom:16px">${p}</p>`).join('');
-  modal.classList.add('is-open');
-}
-
-function renderBlog(filterTopic = 'All Briefings') {
+/* The blog list and the article pages are written into the HTML by tools/build-site.ps1 from
+   content/blog/*.md (the posts you publish from /admin). Here we only add the topic filter. */
+function initBlogFilter() {
   const bar = document.getElementById('blog-topic-bar');
-  const featEl = document.getElementById('blog-featured-slot');
   const gridEl = document.getElementById('blog-cards-grid');
-  if (!bar || !featEl || !gridEl) return;
+  if (!bar || !gridEl) return;
+  const cards = [...gridEl.querySelectorAll('.blog-card')];
+  const topics = ['All articles', ...new Set(cards.map((c) => c.dataset.category).filter(Boolean))];
+  if (topics.length < 3) { bar.hidden = true; return; }
 
-  const topics = ['All Briefings', 'DPDP Act', 'Consent Engineering', 'Governance', 'Case Studies'];
+  let empty = null;
+  const show = (topic) => {
+    let shown = 0;
+    cards.forEach((c) => {
+      const on = topic === topics[0] || c.dataset.category === topic;
+      c.hidden = !on;
+      if (on) shown += 1;
+    });
+    bar.querySelectorAll('.pill-select').forEach((b) => {
+      const on = b.textContent === topic;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (!empty) { empty = document.createElement('p'); empty.className = 'blog-empty'; empty.textContent = 'No articles on this topic yet.'; gridEl.after(empty); }
+    empty.hidden = shown > 0;
+  };
+
   bar.innerHTML = '';
   topics.forEach((tp) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `pill-select${filterTopic === tp ? ' is-selected' : ''}`;
+    btn.className = 'pill-select';
     btn.textContent = tp;
-    btn.addEventListener('click', () => renderBlog(tp));
+    btn.addEventListener('click', () => show(tp));
     bar.appendChild(btn);
   });
-
-  const featured = BLOG_ARTICLES[0];
-  featEl.innerHTML = `
-    <div class="blog-thumb" style="aspect-ratio:620/410;cursor:pointer">
-      <img src="${featured.image}" alt="${featured.title}" />
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
-      <span class="kicker">${featured.meta}</span>
-      <h2 style="font-family:var(--font-serif);font-size:38px;line-height:1.14;font-weight:500;letter-spacing:-0.02em">${featured.title}</h2>
-      <p style="font-size:16px;line-height:1.58;color:var(--ink-slate)">${featured.excerpt}</p>
-      <button type="button" class="text-link-btn" style="font-size:15px">Read Full Essay →</button>
-    </div>
-  `;
-  featEl.querySelectorAll('button, .blog-thumb').forEach((el) => el.addEventListener('click', () => openArticleModal(featured)));
-
-  const list = BLOG_ARTICLES.slice(1).filter((a) => filterTopic === 'All Briefings' || a.category === filterTopic);
-  gridEl.innerHTML = '';
-  list.forEach((art) => {
-    const card = document.createElement('article');
-    card.className = 'blog-card';
-    card.innerHTML = `
-      <div class="blog-thumb"><img src="${art.image}" alt="${art.title}" /></div>
-      <span class="kicker">${art.meta}</span>
-      <h3 style="font-size:21px;line-height:1.22;font-weight:700;letter-spacing:-0.018em">${art.title}</h3>
-      <p style="font-size:15px;color:var(--ink-slate);line-height:1.5">${art.excerpt}</p>
-    `;
-    card.addEventListener('click', () => openArticleModal(art));
-    gridEl.appendChild(card);
-  });
+  show(topics[0]);
 }
 
 function bindContactForm(formEl) {
@@ -304,6 +283,7 @@ const VIEW_PATHS = {
 };
 const canPush = /^https?:$/.test(location.protocol);
 let routeMeta = null; // view -> { title, description, url }, loaded from routes.json
+let articleMeta = null; // on an article page (/blog/<name>/): its own title, description and address
 
 function viewFromPath(pathname) {
   let p = pathname.replace(/index\.html$/, '');
@@ -323,7 +303,7 @@ function loadRouteMeta() {
 }
 
 function applyRouteMeta(view) {
-  const m = routeMeta?.[view];
+  const m = view === 'article' ? articleMeta : routeMeta?.[view];
   if (!m) return;
   document.title = m.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
@@ -331,6 +311,16 @@ function applyRouteMeta(view) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // An article page carries one extra section, view-article, at its own address.
+  const articleView = document.getElementById('view-article');
+  if (articleView?.dataset.path) {
+    VIEW_PATHS.article = articleView.dataset.path;
+    articleMeta = {
+      title: document.title,
+      description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
+      url: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || location.href,
+    };
+  }
   const views = Object.keys(VIEW_PATHS);
 
   const switchView = (target, scrollTargetId = null, { push = true, scroll = true } = {}) => {
@@ -342,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('[data-nav-view]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.navView === target);
+      btn.classList.toggle('is-active', btn.dataset.navView === (target === 'article' ? 'blog' : target));
     });
 
     document.getElementById('primary-nav-links')?.classList.remove('is-mobile-open');
@@ -395,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPenaltyMatrix();
   renderFaq();
   renderResources();
-  renderBlog();
+  initBlogFilter();
 
   initFullAssessment({
     showToast,
@@ -447,12 +437,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindContactForm(document.getElementById('home-contact-form'));
   bindContactForm(document.getElementById('page-contact-form'));
-
-  const modal = document.getElementById('article-modal');
-  document.getElementById('modal-close-btn')?.addEventListener('click', () => modal?.classList.remove('is-open'));
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.remove('is-open');
-  });
 
   document.getElementById('resources-playbook-btn')?.addEventListener('click', () => {
     showToast('2026 DPDPA Compliance Implementation Playbook opened.');

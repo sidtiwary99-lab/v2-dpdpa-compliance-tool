@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; base-uri 'none'" />
+  <title>Blog admin | DPDPA Compliance</title>
+  <link rel="icon" href="/assets/shield.svg" type="image/svg+xml" />
+  <!--
+    The blog editor's front door. This page holds no password, key or code: signing in and
+    publishing happen in Pages CMS through GitHub, and only GitHub accounts with write access to
+    the website's repository can save anything. Editor settings: .pages.yml in the repository.
+  -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: #faf3ec;
+      color: #222328;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Instrument Sans', Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e7ddd3;
+      border-radius: 26px;
+      padding: 40px 36px 34px;
+      box-shadow: 0 24px 52px -10px rgba(22, 60, 74, 0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #132c35; text-decoration: none; }
+    .brand img { width: 28px; height: 28px; }
+    .kicker { margin-top: 30px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1c7c96; }
+    h1 { margin-top: 6px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { margin-top: 10px; color: #5c5f66; font-size: 16px; }
+    .signin {
+      margin-top: 26px;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: #1c7c96;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .signin:hover, .signin:focus-visible { background: #146379; }
+    .signin:focus-visible { outline: 3px solid #e5f3f6; outline-offset: 2px; }
+    .signin svg { width: 20px; height: 20px; fill: currentColor; }
+    .secure {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #e5f3f6;
+      font-size: 14px;
+      color: #24424b;
+    }
+    .secure img { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+    h2 { margin-top: 26px; font-size: 15px; }
+    ol { margin-top: 8px; padding-left: 20px; color: #5c5f66; font-size: 14.5px; }
+    li + li { margin-top: 6px; }
+    .foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid #e7ddd3; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #7b7c82; }
+    .foot a { color: #1c7c96; font-weight: 600; text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+    @media (max-width: 480px) { main { padding: 32px 22px 26px; } h1 { font-size: 26px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/"><img src="/assets/shield.svg" alt="" />DPDPA Compliance</a>
+
+    <p class="kicker">Admin</p>
+    <h1>Write and publish blog articles</h1>
+    <p class="lead">Sign in to add a new article, edit or schedule one, or take one down.</p>
+
+    <a class="signin" href="https://app.pagescms.org/sidtiwary99-lab/v2-dpdpa-compliance-tool" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Sign in with GitHub
+    </a>
+
+    <div class="secure">
+      <img src="/assets/shield.svg" alt="" />
+      <p>Only the site owner's GitHub account can publish. Sign-in is handled by GitHub, with its two-step verification; this website never sees or stores a password. Every change is recorded and can be undone.</p>
+    </div>
+
+    <h2>How publishing works</h2>
+    <ol>
+      <li>Sign in, open <b>Blog articles</b> and click <b>New article</b>.</li>
+      <li>Write the article, add a cover image and choose the publish date.</li>
+      <li>Click <b>Save</b>. The article appears on the blog in about two minutes. A future date schedules it; it goes live just after midnight on that date.</li>
+    </ol>
+
+    <div class="foot">
+      <a href="/blog/">&larr; Back to the blog</a>
+      <span>Editor by Pages CMS, sign-in by GitHub</span>
+    </div>
+  </main>
+</body>
+</html>

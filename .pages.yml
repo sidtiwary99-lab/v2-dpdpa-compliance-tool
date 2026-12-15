@@ -1,0 +1,103 @@
+# Blog editor settings for Pages CMS (https://pagescms.org), opened from https://dpdpa-compliance.com/admin/.
+#
+# Saving an article in the editor commits one file to content/blog/ on the main branch. The
+# "Publish website" GitHub Action then rebuilds the site (tools/build-site.ps1), so the article
+# appears at https://dpdpa-compliance.com/blog/<title-as-address>/ about two minutes later.
+# Articles with a future publish date go live on that date; drafts are never published.
+#
+# Only GitHub accounts with write access to this repository can sign in to the editor and save.
+
+media:
+  - name: blog
+    label: Blog images
+    input: assets/blog
+    output: /assets/blog
+    categories: [image]
+    rename: safe
+
+content:
+  - name: blog
+    label: Blog articles
+    icon: News01
+    type: collection
+    path: content/blog
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    exclude: [README.md]
+    create:
+      label: New article
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, description]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        description: The article's headline. It also becomes the article's web address, which stays the same if you edit the title later.
+        type: string
+        required: true
+        options:
+          maxlength: 110
+      - name: description
+        label: Summary
+        description: One or two sentences (about 150 characters). Shown on the blog page, in Google results and when the link is shared.
+        type: text
+        required: true
+        options:
+          maxlength: 220
+      - name: date
+        label: Publish date
+        description: The article goes live on this date (India time). Choose a future date to schedule it.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Last updated (optional)
+        description: Set this when you make a meaningful change to a published article.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Topic
+        type: select
+        required: true
+        default: DPDP Act
+        options:
+          values: [DPDP Act, DPDP Rules, Consent Engineering, Breach Response, Governance, Case Studies]
+      - name: author
+        label: Author
+        type: string
+        default: DPDPA Compliance
+      - name: cover
+        label: Cover image
+        description: A wide image, about 1200 x 900 pixels, JPG or PNG, ideally under 300 KB.
+        type: image
+        options:
+          media: blog
+      - name: cover_alt
+        label: Cover image description
+        description: A few words describing the image, for screen readers and search engines.
+        type: string
+      - name: featured
+        label: Feature at the top of the blog page
+        description: Only one article is featured. If several are ticked, the newest one is used.
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft (keep off the website)
+        description: Drafts are not published, but this repository is public, so anyone browsing it on GitHub can read them.
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+          media: blog
