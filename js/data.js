@@ -136,7 +136,7 @@ export const LINEAR_STAKEHOLDERS = [
     title: 'Your Organization',
     desc: 'Determines why and how personal data is processed. Accountable for transparent notices, safeguard controls, and breach reporting.',
     datasets: ['Purpose Control', 'Safeguards', 'Rights SLA'],
-    readout: 'Data Fiduciary (Sec. 2(i)): Bears primary statutory liability (up to ₹250 Cr under Schedule I) across your operations.',
+    readout: 'Data Fiduciary (Sec. 2(i)): Bears primary statutory liability (penalties of up to ₹250 Cr under the Act’s Schedule) across your operations.',
   },
   {
     id: 'processor',
@@ -198,25 +198,25 @@ export const STUDIO_TABS = [
 export const PENALTY_MATRIX = [
   {
     amount: 'Up to ₹250 Cr',
-    section: 'SEC. 8(5) · SCHEDULE I',
+    section: 'SEC. 8(5) · THE SCHEDULE',
     title: 'Failure of Reasonable Security Safeguards',
     desc: 'Triggered when weak encryption, exposed customer databases, or lack of access controls leads to a personal data breach.',
   },
   {
     amount: 'Up to ₹200 Cr',
-    section: 'SEC. 8(6) · SCHEDULE I',
+    section: 'SEC. 8(6) · THE SCHEDULE',
     title: 'Breach Intimation Failure',
     desc: 'Imposed when a Data Fiduciary fails to promptly notify the Data Protection Board and each affected Data Principal of a breach.',
   },
   {
     amount: 'Up to ₹200 Cr',
-    section: 'SEC. 9 · SCHEDULE I',
+    section: 'SEC. 9 · THE SCHEDULE',
     title: 'Children’s Data Obligations',
     desc: 'Imposed for processing minor data without verifiable parental consent or running behavioral tracking / targeted ads on children.',
   },
   {
     amount: 'Up to ₹150 Cr',
-    section: 'SEC. 10 · SCHEDULE I',
+    section: 'SEC. 10 · THE SCHEDULE',
     title: 'Significant Data Fiduciary Obligations',
     desc: 'Applies if a notified SDF omits appointing an India-based DPO, conducting periodic DPIAs, or completing an independent audit.',
   },
@@ -280,11 +280,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'When is the deadline for full DPDP Rules compliance in India?',
-    a: 'Under Rule 1 of the DPDP Rules, 2025 (notified November 13, 2025), the Data Protection Board setup took effect immediately, Consent Manager provisions activate at 12 months (November 13, 2026), and core Data Fiduciary obligations and Schedule I penalties activate at the 18-month deadline on May 13, 2027.',
+    a: 'Under Rule 1 of the DPDP Rules, 2025 (notified November 13, 2025), the Data Protection Board setup took effect immediately, Consent Manager provisions activate at 12 months (November 13, 2026), and core Data Fiduciary obligations and the penalties in the Act’s Schedule activate at the 18-month deadline on May 13, 2027.',
   },
   {
-    q: 'Why is the maximum Schedule I penalty ₹250 Crore?',
-    a: 'Section 8(5) paired with Schedule I prescribes penalties up to ₹250 Crore per instance if a Data Fiduciary fails to maintain reasonable security safeguards to prevent a personal data breach. Under Section 33, the Board determines the exact quantum based on breach gravity, data sensitivity, duration, and proactive mitigation.',
+    q: 'Why is the maximum DPDP Act penalty ₹250 Crore?',
+    a: 'The Schedule to the DPDP Act (read with Sections 8(5) and 33) allows penalties of up to ₹250 Crore per instance if a Data Fiduciary fails to maintain reasonable security safeguards to prevent a personal data breach. Under Section 33, the Board determines the exact quantum based on breach gravity, data sensitivity, duration, and proactive mitigation.',
   },
   {
     q: 'Does the DPDP Act 2023 apply to WhatsApp leads, B2B contacts, and non-Indian companies?',
