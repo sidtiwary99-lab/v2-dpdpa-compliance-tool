@@ -101,7 +101,7 @@ const IC = {
   ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 8.4l2.7 2.7 5.7-6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/></svg>',
   gap: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>',
 };
-const MARK = '<img class="rp-mark" src="./assets/shield.svg" alt="" width="16" height="16" />';
+const MARK = '<img class="rp-mark" src="/assets/shield.svg" alt="" width="16" height="16" />';
 const NPAGES = 8;
 const A1_NAMES = { customers: 'customers', employees: 'employees', business: 'business contacts', children: 'children', guardian: 'persons with disability', patients: 'patients' };
 const A2_NAMES = { financial: 'financial', health: 'health', biometric: 'biometric', govid: 'government IDs', location: 'location' };

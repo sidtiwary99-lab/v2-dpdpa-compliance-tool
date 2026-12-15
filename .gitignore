@@ -12,3 +12,6 @@ apps-script/
 # Logs
 *.log
 logs/
+
+# Built website (made by tools/build-site.ps1; GitHub Actions publishes it)
+_site/

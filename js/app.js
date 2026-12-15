@@ -294,10 +294,46 @@ function bindContactForm(formEl) {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const views = ['home', 'assessment', 'resources', 'blog', 'contact', 'privacy', 'terms'];
+/* ---------- Section addresses ----------
+   Each section has its own address (/assessment/, /blog/ ...) so search engines can find it.
+   tools/build-site.ps1 writes a real page for each address from js/routes.json; in the browser
+   we only swap sections, update the address bar and keep the title and canonical link in step. */
+const VIEW_PATHS = {
+  home: '/', assessment: '/assessment/', resources: '/resources/', blog: '/blog/',
+  contact: '/contact/', privacy: '/privacy/', terms: '/terms/',
+};
+const canPush = /^https?:$/.test(location.protocol);
+let routeMeta = null; // view -> { title, description, url }, loaded from routes.json
 
-  const switchView = (target, scrollTargetId = null) => {
+function viewFromPath(pathname) {
+  let p = pathname.replace(/index\.html$/, '');
+  if (!p.endsWith('/')) p += '/';
+  return Object.keys(VIEW_PATHS).find((v) => VIEW_PATHS[v] === p) || 'home';
+}
+
+function loadRouteMeta() {
+  fetch('/js/routes.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data?.routes) return;
+      routeMeta = {};
+      data.routes.forEach((r) => { routeMeta[r.view] = { title: r.title, description: r.description, url: data.site + r.path }; });
+    })
+    .catch(() => {});
+}
+
+function applyRouteMeta(view) {
+  const m = routeMeta?.[view];
+  if (!m) return;
+  document.title = m.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', m.url);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const views = Object.keys(VIEW_PATHS);
+
+  const switchView = (target, scrollTargetId = null, { push = true, scroll = true } = {}) => {
     if (!views.includes(target)) target = 'home';
 
     views.forEach((v) => {
@@ -311,6 +347,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('primary-nav-links')?.classList.remove('is-mobile-open');
 
+    if (push && canPush && viewFromPath(location.pathname) !== target) {
+      try { history.pushState({ view: target }, '', VIEW_PATHS[target]); } catch { /* address bar stays as it is */ }
+    }
+    applyRouteMeta(target);
+
+    if (!scroll) return;
     if (scrollTargetId) {
       setTimeout(() => {
         document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth' });
@@ -321,10 +363,20 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.querySelectorAll('[data-route]').forEach((el) => {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      // Let Ctrl/Cmd/Shift-click and middle-click open the link in a new tab as usual.
+      if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+      if (el.tagName === 'A') e.preventDefault();
       switchView(el.dataset.route, el.dataset.scroll || null);
     });
   });
+
+  window.addEventListener('popstate', () => {
+    switchView(viewFromPath(location.pathname), null, { push: false });
+  });
+
+  loadRouteMeta();
+  switchView(viewFromPath(location.pathname), null, { push: false, scroll: false });
 
   document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
     document.getElementById('primary-nav-links')?.classList.toggle('is-mobile-open');

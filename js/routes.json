@@ -1,0 +1,54 @@
+{
+  "site": "https://dpdpa-compliance.com",
+  "routes": [
+    {
+      "view": "home",
+      "path": "/",
+      "title": "DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment",
+      "description": "Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps.",
+      "priority": "1.0"
+    },
+    {
+      "view": "assessment",
+      "path": "/assessment/",
+      "title": "Free DPDPA Readiness Assessment | DPDP Act 2023 Gap Check",
+      "description": "Answer questions on consent, notices, security, breaches, vendors and rights, and get a free 8-page DPDPA readiness report for your organisation.",
+      "priority": "0.9"
+    },
+    {
+      "view": "resources",
+      "path": "/resources/",
+      "title": "DPDPA Compliance Resources: Checklists and Playbooks",
+      "description": "DPDPA compliance resources: a readiness audit checklist, a privacy notice kit, a 72-hour breach playbook, consent architecture and a penalty risk matrix.",
+      "priority": "0.7"
+    },
+    {
+      "view": "blog",
+      "path": "/blog/",
+      "title": "DPDPA Blog: DPDP Act Insights on Consent and Breaches",
+      "description": "Practical articles on India's DPDP Act, 2023: consent design, 72-hour breach playbooks, Significant Data Fiduciary obligations and privacy notices.",
+      "priority": "0.7"
+    },
+    {
+      "view": "contact",
+      "path": "/contact/",
+      "title": "Contact a DPDPA Compliance Specialist | DPDPA Compliance",
+      "description": "Talk to a DPDP Act specialist about gap audits, privacy notices, consent management and breach readiness. Send an enquiry and we will reply by email.",
+      "priority": "0.6"
+    },
+    {
+      "view": "privacy",
+      "path": "/privacy/",
+      "title": "Privacy Notice | DPDPA Compliance",
+      "description": "How DPDPA Compliance collects, uses and protects your personal data under the Digital Personal Data Protection Act, 2023, and how to exercise your rights.",
+      "priority": "0.3"
+    },
+    {
+      "view": "terms",
+      "path": "/terms/",
+      "title": "Terms of Use | DPDPA Compliance",
+      "description": "The terms that govern your use of the DPDPA Compliance website and its free DPDPA Readiness Review.",
+      "priority": "0.3"
+    }
+  ]
+}

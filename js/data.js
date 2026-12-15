@@ -280,7 +280,7 @@ export const BLOG_ARTICLES = [
     meta: 'FEATURED ESSAY  ·  6 MIN READ',
     title: 'Why Consent Fatigue Is Your Biggest Schedule I Liability.',
     excerpt: 'Bundled T&Cs and vague opt-ins won’t survive DPDP Act scrutiny. Here is how engineering teams rebuild itemized consent across Website & WhatsApp intakes.',
-    image: './assets/lineage.png',
+    image: '/assets/lineage.png',
     body: [
       'Under Section 6 of the Digital Personal Data Protection Act, 2023, valid consent must be free, specific, informed, unconditional, and unambiguous—signified by a clear affirmative action. Legacy cookie banners and blanket footers fail that statutory threshold.',
       'Even more critical is Section 6(4): Withdrawal Parity. A Data Principal must be able to withdraw consent with the exact same ease with which they gave it across Website, WhatsApp, and Mobile App touchpoints.',
@@ -293,7 +293,7 @@ export const BLOG_ARTICLES = [
     meta: 'CONSENT ENGINEERING  ·  5 MIN READ',
     title: 'Designing a 72-Hour Breach Playbook Before You Need One',
     excerpt: 'How to connect security telemetry straight to statutory DPB and Data Principal intimation workflows.',
-    image: './assets/pipeline.png',
+    image: '/assets/pipeline.png',
     body: [
       'Section 8(6) of the DPDP Act introduces strict breach notification duties: in the event of a personal data breach, the Data Fiduciary must notify both the Data Protection Board of India and every affected Data Principal in prescribed form.',
       'Combined with CERT-In’s 6-hour cybersecurity incident reporting directive, manual email chains are simply too slow. Automated telemetry rules cut triage time from days to under two hours.',
@@ -305,7 +305,7 @@ export const BLOG_ARTICLES = [
     meta: 'GOVERNANCE  ·  4 MIN READ',
     title: 'Will Your Organization Qualify as a Significant Data Fiduciary?',
     excerpt: 'Evaluating data volume, sensitivity, and DPIA readiness criteria under Section 10.',
-    image: './assets/chart.png',
+    image: '/assets/chart.png',
     body: [
       'The Central Government notifies Significant Data Fiduciaries (SDFs) based on volume and sensitivity of personal data, risk to Data Principals’ rights, and national integrity considerations.',
       'Notified SDFs face three elevated obligations: appointing a Data Protection Officer (DPO) based in India accountable to the Board, engaging an independent data auditor, and conducting periodic DPIAs.',
@@ -317,7 +317,7 @@ export const BLOG_ARTICLES = [
     meta: 'PRODUCT TRUST  ·  7 MIN READ',
     title: 'Turning Privacy Notices into Enterprise Buyer Confidence',
     excerpt: 'Why transparent Data Principal → Fiduciary → Processor data maps close enterprise reviews faster.',
-    image: './assets/audit.png',
+    image: '/assets/audit.png',
     body: [
       'Enterprise buyers conducting third-party risk assessments increasingly demand concrete proof of Indian DPDP Act readiness alongside ISO 27001 or SOC 2 certifications.',
       'Teams that publish clear data-flow lineage, multilingual notice kits, and verified erasure SLAs shorten enterprise procurement reviews dramatically.',

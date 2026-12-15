@@ -1,17 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPDPA Compliance — India DPDP Act 2023 Readiness &amp; Diagnostic Platform</title>
-  <meta name="description" content="Benchmark your organization's readiness for India's Digital Personal Data Protection Act, 2023 in 3 minutes. Interactive personal data flow mapping, compliance clock, and diagnostic." />
+  <!-- Page title, description and addresses below are the home page's. tools/build-site.ps1 swaps them
+       for each section's own values (from js/routes.json) when it builds /assessment/, /blog/ and the rest. -->
+  <title>DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment</title>
+  <meta name="description" content="Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps." />
+  <link rel="canonical" href="https://dpdpa-compliance.com/" />
+  <meta name="theme-color" content="#132c35" />
+  <link rel="icon" href="/assets/shield.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/logo-512.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DPDPA Compliance" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://dpdpa-compliance.com/" />
+  <meta property="og:title" content="DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment" />
+  <meta property="og:description" content="Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps." />
+  <meta property="og:image" content="https://dpdpa-compliance.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DPDPA Compliance: free readiness assessment for India's DPDP Act, 2023" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment" />
+  <meta name="twitter:description" content="Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps." />
+  <meta name="twitter:image" content="https://dpdpa-compliance.com/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dpdpa-compliance.com/#organization",
+        "name": "DPDPA Compliance",
+        "url": "https://dpdpa-compliance.com/",
+        "logo": "https://dpdpa-compliance.com/assets/logo-512.png",
+        "email": "wtamahendra@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "wtamahendra@gmail.com",
+          "areaServed": "IN",
+          "availableLanguage": ["en"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dpdpa-compliance.com/#website",
+        "url": "https://dpdpa-compliance.com/",
+        "name": "DPDPA Compliance",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://dpdpa-compliance.com/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/motion.css" />
-  <link rel="stylesheet" href="./styles/main.css" />
-  <link rel="stylesheet" href="./styles/assessment.css" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/motion.css" />
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/assessment.css" />
 </head>
 <body>
   <!-- Top Indian Statutory Jurisdiction Ribbon with High-Res Tiranga & Ashok Stambh PNGs -->
@@ -19,9 +72,9 @@
     <div class="jurisdiction-inner">
       <div class="jurisdiction-left">
         <span class="ashok-badge-wrap" title="Ashok Stambh Statutory Reference">
-          <img class="ashok-img" src="./assets/ashok-stambh.png" alt="Ashok Stambh emblem" />
+          <img class="ashok-img" src="/assets/ashok-stambh.png" alt="Ashok Stambh emblem" />
         </span>
-        <img class="tiranga-img" src="./assets/tiranga.png" alt="Indian Tiranga flag" />
+        <img class="tiranga-img" src="/assets/tiranga.png" alt="Indian Tiranga flag" />
         <span>Aligned with India’s <strong>Digital Personal Data Protection Act, 2023</strong> (Act No. 22 of 2023) &amp; DPDP Rules, 2025</span>
       </div>
       <div class="jurisdiction-meta">
@@ -38,19 +91,19 @@
   <header class="site-header">
     <div class="header-inner">
       <button type="button" class="brand-btn" data-route="home" aria-label="DPDPA Compliance Home">
-        <img class="brand-ashok" src="./assets/ashok-stambh.png" alt="Ashok Stambh Emblem" />
-        <img src="./assets/shield.svg" alt="" width="24" height="24" />
+        <img class="brand-ashok" src="/assets/ashok-stambh.png" alt="Ashok Stambh Emblem" />
+        <img src="/assets/shield.svg" alt="" width="24" height="24" />
         <span class="brand-title">DPDPA Compliance</span>
-        <img class="brand-tiranga" src="./assets/tiranga.png" alt="Indian National Flag" title="Republic of India DPDP Framework" />
+        <img class="brand-tiranga" src="/assets/tiranga.png" alt="Indian National Flag" title="Republic of India DPDP Framework" />
       </button>
 
       <nav class="nav-links" id="primary-nav-links" aria-label="Primary Navigation">
-        <button type="button" class="nav-pill is-active" data-nav-view="home" data-route="home">Overview</button>
-        <button type="button" class="nav-pill" data-nav-view="assessment" data-route="assessment">Assessment Tool</button>
-        <button type="button" class="nav-pill" data-nav-view="resources" data-route="resources">Resources</button>
-        <button type="button" class="nav-pill" data-nav-view="blog" data-route="blog">Blog</button>
-        <button type="button" class="nav-pill" data-nav-view="privacy" data-route="privacy">Privacy &amp; Terms</button>
-        <button type="button" class="nav-pill" data-nav-view="contact" data-route="contact">Contact Us</button>
+        <a href="/" class="nav-pill is-active" data-nav-view="home" data-route="home">Overview</a>
+        <a href="/assessment/" class="nav-pill" data-nav-view="assessment" data-route="assessment">Assessment Tool</a>
+        <a href="/resources/" class="nav-pill" data-nav-view="resources" data-route="resources">Resources</a>
+        <a href="/blog/" class="nav-pill" data-nav-view="blog" data-route="blog">Blog</a>
+        <a href="/privacy/" class="nav-pill" data-nav-view="privacy" data-route="privacy">Privacy &amp; Terms</a>
+        <a href="/contact/" class="nav-pill" data-nav-view="contact" data-route="contact">Contact Us</a>
       </nav>
 
       <div class="header-actions">
@@ -193,8 +246,8 @@
         <div class="clock-grid">
           <div class="statutory-emblem-row">
             <div class="emblem-light-badge">
-              <img class="clock-ashok" src="./assets/ashok-stambh.png" alt="Ashok Stambh Emblem of India" />
-              <img src="./assets/tiranga.png" alt="Indian National Flag" style="height:16px;width:24px;object-fit:contain;border-radius:2px" />
+              <img class="clock-ashok" src="/assets/ashok-stambh.png" alt="Ashok Stambh Emblem of India" />
+              <img src="/assets/tiranga.png" alt="Indian National Flag" style="height:16px;width:24px;object-fit:contain;border-radius:2px" />
             </div>
             <div>
               <span class="kicker">STATUTORY ENFORCEMENT DEADLINE · RULE 1 (DPDP RULES, 2025)</span>
@@ -767,7 +820,7 @@
             </div>
           </div>
           <div class="proof-visual-borderless">
-            <img src="./assets/audit.png" alt="DPDPA Compliance Framework Playbook Visual" style="width:100%;max-height:340px;object-fit:contain" />
+            <img src="/assets/audit.png" alt="DPDPA Compliance Framework Playbook Visual" style="width:100%;max-height:340px;object-fit:contain" />
           </div>
         </div>
       </section>
@@ -1391,20 +1444,20 @@
   <footer class="site-footer">
     <div class="footer-top">
       <div style="display:flex;align-items:center;gap:10px">
-        <img src="./assets/ashok-stambh.png" alt="Ashok Stambh" style="height:22px;width:auto" />
-        <img src="./assets/shield.svg" alt="" width="24" height="24" />
+        <img src="/assets/ashok-stambh.png" alt="Ashok Stambh" style="height:22px;width:auto" />
+        <img src="/assets/shield.svg" alt="" width="24" height="24" />
         <span style="font-weight:700;font-size:15px">DPDPA Compliance</span>
-        <img class="brand-tiranga" src="./assets/tiranga.png" alt="Indian National Flag" style="width:24px;height:16px" />
+        <img class="brand-tiranga" src="/assets/tiranga.png" alt="Indian National Flag" style="width:24px;height:16px" />
       </div>
 
       <div class="footer-links">
-        <button type="button" class="footer-link" data-route="home">Overview</button>
-        <button type="button" class="footer-link" data-route="assessment">Assessment Tool</button>
-        <button type="button" class="footer-link" data-route="resources">Resources</button>
-        <button type="button" class="footer-link" data-route="blog">Blog</button>
-        <button type="button" class="footer-link" data-route="privacy">Privacy Notice</button>
-        <button type="button" class="footer-link" data-route="terms">Terms of Use</button>
-        <button type="button" class="footer-link" data-route="contact">Contact Us</button>
+        <a href="/" class="footer-link" data-route="home">Overview</a>
+        <a href="/assessment/" class="footer-link" data-route="assessment">Assessment Tool</a>
+        <a href="/resources/" class="footer-link" data-route="resources">Resources</a>
+        <a href="/blog/" class="footer-link" data-route="blog">Blog</a>
+        <a href="/privacy/" class="footer-link" data-route="privacy">Privacy Notice</a>
+        <a href="/terms/" class="footer-link" data-route="terms">Terms of Use</a>
+        <a href="/contact/" class="footer-link" data-route="contact">Contact Us</a>
       </div>
     </div>
 
@@ -1429,6 +1482,6 @@
 
   <div class="toast" id="global-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>
