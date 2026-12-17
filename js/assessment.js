@@ -285,11 +285,13 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
         website: web, employees: fv.employees, indiaPresence: fv.india.slice(), designation: $('#ra-f-desig').value.trim(),
       };
       const now = Date.now();
+      const firstStart = !state.submissionId;
       state.submissionId = state.submissionId || uuid();
       state.consent = { noticeVersion: CONFIG.NOTICE_VERSION, reportAndFollowUp: true, marketing: leadOn && $('#ra-c-mkt').checked, capturedAt: isoIST(now) };
       state.bot = !!$('#ra-f-hp').value;
       if (!state.bot) post({ event: 'lead_created', submissionId: state.submissionId, timestamp: isoIST(now), lead: leadOut(), consent: state.consent });
       state.qi = 0; show('quiz'); renderQ(0);
+      if (firstStart && !state.bot) window.dpdpMeasure?.('assessment_start');
     });
   }
 
@@ -521,6 +523,7 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
     await wait(1300);
     buildReport(R);
     show('report');
+    if (!state.bot) window.dpdpMeasure?.('assessment_complete');
     setActiveSec('rp-cover');
   }
 
@@ -576,6 +579,7 @@ export function initFullAssessment({ onBookReview, showToast, onOpenPrivacy } = 
     try { await document.fonts.ready; } catch { /* fonts optional */ }
     if (!state.printHintShown) { state.printHintShown = true; toast('In the print dialog, choose “Save as PDF” as the destination.'); await new Promise((r) => setTimeout(r, 900)); }
     document.body.classList.add('ra-printing'); document.title = reportTitle();
+    if (!state.bot) window.dpdpMeasure?.('report_print_request');
     try { window.print(); } catch { /* print unavailable */ }
   }
 

@@ -10,7 +10,7 @@ import {
   initOrganizationsAssessedCounter,
   initScrollFlowConduit,
 } from './motion-visuals.js';
-import { initHomepageStudio, initFullAssessment } from './assessment.js';
+import { initHomepageStudio, initFullAssessment } from './assessment.js?v=2';
 import { CONFIG, isoIST, esc } from './dpdpa-engine.js';
 
 /* ---------- form delivery: every site form posts to the same receiver (CONFIG.LEAD_ENDPOINT) ---------- */
@@ -265,6 +265,7 @@ function bindContactForm(formEl) {
 
     if (ok) {
       setStatus(`<strong>Thank you, ${esc(name)}.</strong> Your enquiry has reached us (reference ${reference}). We will reply to ${esc(email)}.`, true);
+      if (!hp) window.dpdpMeasure?.('generate_lead');
       showToast('Your enquiry has been sent.');
       formEl.reset();
     } else {
@@ -341,6 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { history.pushState({ view: target }, '', VIEW_PATHS[target]); } catch { /* address bar stays as it is */ }
     }
     applyRouteMeta(target);
+    window.dpdpMeasure?.('page_view');
 
     if (!scroll) return;
     if (scrollTargetId) {
