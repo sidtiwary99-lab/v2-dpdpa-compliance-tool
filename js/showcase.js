@@ -15,7 +15,7 @@ function initTabs(id, panelId, data, render){
 const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.hero-backdrop')];
 setInterval(()=>{if(!reduced.matches && !document.hidden) scenes.forEach(el=>el.classList.toggle('is-current'))},8500);
-import {mount} from './retail.js?v=e341107';
+import {mount} from './retail.js?v=consent1';
 mount(initTabs);
 Object.assign(sectors[0],{name:'B2C',center:'Online retailer',title:'From checkout to the front door.',text:'Follow the details a customer shares when buying a pair of shoes.',inputs:[['Checkout','Delivery address'],['Payment','Transaction reference'],['Returns','Order number']],outputs:[['Courier','Delivery address'],['Accounts team','Transaction reference'],['Support desk','Order number']]});
 const paths=[

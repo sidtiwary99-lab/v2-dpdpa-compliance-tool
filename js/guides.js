@@ -36,6 +36,10 @@ const visits={
  terms:[1,'I’ve sniffed out the terms. The headings are a good place to start.']
 };
 export function initGuides(){
+ const preferences={
+  read:key=>window.dpdpChoices?.allowed()?sessionStorage.getItem(key):null,
+  save:(key,value)=>{if(window.dpdpChoices?.allowed())sessionStorage.setItem(key,value)}
+ };
  const toggle=document.getElementById('guideSwitch');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const root=document.createElement('div');root.id='guideLayer';
@@ -55,7 +59,7 @@ export function initGuides(){
  let nextLesson=Date.now()+4600,locked=-1,lead=0,prevPoke=-1,lastPoke=0,streak=0;
  let mx=innerWidth*.6,my=innerHeight*.45,lastHint='',lastHintAt=0,missed=false,started=false;
  const page=()=>document.querySelector('main>[id^="view-"]:not(.view-hidden)')?.id.slice(5)||location.pathname.split('/')[1]||'home';
- const muted=()=>!enabled||document.hidden||!!document.querySelector('dialog[open]');
+ const muted=()=>!enabled||document.hidden||document.documentElement.hasAttribute('data-cookie-open')||!!document.querySelector('dialog[open]');
  const typing=()=>document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const width=()=>Math.min(228,innerWidth-22),height=()=>innerWidth<580?65:90;
@@ -144,7 +148,7 @@ export function initGuides(){
  }
  function story(index=lesson++%chats.length){
   const [q,a]=chats[index];firstChat=false;start('lesson',9050,0);
-  try{sessionStorage.setItem('dpdp-story',lesson)}catch{}
+  try{preferences.save('dpdp-story',lesson)}catch{}
   dock(0);line(0,q,false,true);
   after(3400,()=>{
    if(innerWidth<650)show(0,false);
@@ -190,7 +194,7 @@ export function initGuides(){
  const avatars=Array.from(panel.querySelectorAll('canvas'),(canvas,k)=>ghost(canvas,!!k));
  const options=panel.querySelector('.opinions'),answer=panel.querySelector('.courtResult'),title=panel.querySelector('h3'),prompt=panel.querySelector('.courtPrompt');
  let caseNo=0,currentCase=0,quietUntil=0,rounds=0,firstChat=true,stayQuiet=false,roundAt=0;
- try{caseNo=Number(sessionStorage.getItem('dpdp-case'))||0;stayQuiet=sessionStorage.getItem('dpdp-quiet')==='yes'}catch{}
+ try{caseNo=Number(preferences.read('dpdp-case'))||0;stayQuiet=preferences.read('dpdp-quiet')==='yes'}catch{}
  function drawCourt(t){
   if(panel.hidden)return;
   avatars.forEach((render,k)=>render(reduced.matches?1800:t,k?-.75:.75,0,false,!reduced.matches&&Math.floor((Date.now()-roundAt)/1750)%2===k,!reduced.matches&&Date.now()-roundAt<2350));
@@ -200,7 +204,7 @@ export function initGuides(){
   cancel();scene='judge';firstChat=false;roundAt=Date.now();
   pets.forEach((p,i)=>show(i,false));
   currentCase=caseNo++%cases.length;
-  try{sessionStorage.setItem('dpdp-case',caseNo)}catch{}
+  try{preferences.save('dpdp-case',caseNo)}catch{}
   const c=cases[currentCase];
   panel.hidden=false;panel.classList.remove('settled');options.hidden=false;answer.hidden=true;
   title.textContent=c[0];prompt.textContent='Can you settle this? Pick the safer choice.';
@@ -217,7 +221,7 @@ export function initGuides(){
  panel.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-end')){
-   stayQuiet=true;try{sessionStorage.setItem('dpdp-quiet','yes')}catch{}
+   stayQuiet=true;try{preferences.save('dpdp-quiet','yes')}catch{}
    closeCourt();return;
   }
   if(b.hasAttribute('data-next'))return invite(true);
@@ -242,13 +246,13 @@ export function initGuides(){
   toggle.setAttribute('aria-pressed',String(enabled));toggle.querySelector('span').textContent=enabled?'Pets on':'Pets off';
   toggle.title='Turn pet guides '+(enabled?'off':'on');toggle.setAttribute('aria-label',toggle.title);
  }
- try{introduced=sessionStorage.getItem('dpdp-guide-tip')==='1';lesson=Number(sessionStorage.getItem('dpdp-story'))||0}catch{}
+ try{introduced=preferences.read('dpdp-guide-tip')==='1';lesson=Number(preferences.read('dpdp-story'))||0}catch{}
  if(root.showPopover)root.showPopover();
  try{enabled=localStorage.getItem('dpdp-guides')!=='off'}catch{}
  repaint();
  toggle.onclick=()=>{
   enabled=!enabled;clear();repaint();activity();
-  try{localStorage.setItem('dpdp-guides',enabled?'on':'off')}catch{}
+  try{enabled?localStorage.removeItem('dpdp-guides'):localStorage.setItem('dpdp-guides','off')}catch{}
   if(enabled){paused=0;stayQuiet=false;try{sessionStorage.removeItem('dpdp-quiet')}catch{}welcome();nextLesson=Date.now()+4600;firstChat=true}
  };
  pets.forEach(({button},i)=>{
@@ -266,7 +270,7 @@ export function initGuides(){
  document.addEventListener('pointerover',e=>{mx=e.clientX;my=e.clientY},true);
  document.addEventListener('pointerdown',e=>{activity();if(scene==='judge'&&!panel.contains(e.target))closeCourt()},{passive:true});
  document.addEventListener('focusin',e=>{if(scene==='judge'&&!panel.contains(e.target))closeCourt()});
- document.addEventListener('keydown',e=>{activity();if(e.key==='Escape'){if(scene==='judge'){stayQuiet=true;try{sessionStorage.setItem('dpdp-quiet','yes')}catch{}closeCourt()}paused=Date.now()+30000;clear();nextLesson=Date.now()+30000}});
+ document.addEventListener('keydown',e=>{activity();if(e.key==='Escape'){if(scene==='judge'){stayQuiet=true;try{preferences.save('dpdp-quiet','yes')}catch{}closeCourt()}paused=Date.now()+30000;clear();nextLesson=Date.now()+30000}});
  document.addEventListener('visibilitychange',()=>{activity();clear();nextLesson=Date.now()+8000});
  window.addEventListener('resize',()=>{pets.forEach((p,i)=>{if(!p.node.inert)position(i,p.x,p.y)})});
  let scrollTimer;
@@ -316,7 +320,7 @@ export function initGuides(){
  function welcome(){
   if(route==='home'&&!introduced){
    solo(0,'If I get in the way, the paw button at the top turns both of us off.',false,true);
-   introduced=true;try{sessionStorage.setItem('dpdp-guide-tip','1')}catch{}
+   introduced=true;try{preferences.save('dpdp-guide-tip','1')}catch{}
   }else if(route==='blog'&&document.querySelector('#blog-topic-bar button'))solo(0,'Choose a topic to filter the articles. All articles resets the list.',false,true);
   else if(visits[route])solo(...visits[route],false,true);
  }
@@ -325,6 +329,7 @@ export function initGuides(){
   pets.forEach((p,i)=>{p.node.classList.remove('speaking');if(route!=='home'||i!==lead)show(i,false)});
   arrival=Date.now()+760;nextLesson=Date.now()+(firstChat?4600:65000);
  }
+ window.addEventListener('cookiepanel',()=>{if(muted())clear();else {activity();arrival=Date.now()+650;nextLesson=Date.now()+4600}});
  const routeObserver=new MutationObserver(()=>{if(page()!==route)navigate()});
  document.querySelectorAll('main>[id^="view-"]').forEach(v=>routeObserver.observe(v,{attributes:true,attributeFilter:['class']}));
  const fieldSelector='input:not(.ra-hp),textarea,[data-role-pill],[data-topic-pill],#ra-f-india button,#ra-f-emp button,#ra-submit,#ra-info,#ra-q-skip,#ra-pdf,#ra-book,.ra-secnav button,#blog-topic-bar button,.blog-card,.blog-featured a,#resources-filter-bar button,.resource-row button,#resources-playbook-btn';
