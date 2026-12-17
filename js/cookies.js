@@ -63,6 +63,7 @@ if(location.hash==='#pn-16')requestAnimationFrame(()=>document.getElementById('p
 
 // Only fixed event names and published routes. Never pass form objects or the
 // document title (the print view can contain the company's name).
+const container='GTM-MX3K2SW9';
 const stream='G-QZXMWC01F7';
 const metrics=new Set(['page_view','generate_lead','assessment_start','assessment_complete','report_print_request']);
 const privacy={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
@@ -103,19 +104,19 @@ function syncAnalytics(){
  active=true;
  if(!loaded){
   window.dataLayer=window.dataLayer||[];
-  gtag('consent','default',{...privacy,analytics_storage:'denied'});
-  gtag('js',new Date());
- }
- gtag('consent','update',{...privacy,analytics_storage:'granted'});
- if(!loaded){
-  loaded=true;
-  gtag('config',stream,{...page(),send_page_view:false,allow_google_signals:false,
+  // Only bootstrap GTM after a stored analytics grant. No unconditional iframe.
+  gtag('consent','default',{...privacy,analytics_storage:'granted'});
+  gtag('set',{...page(),send_page_view:false,allow_google_signals:false,
    allow_ad_personalization_signals:false,cookie_expires:days*86400,cookie_update:false,
    cookie_flags:'SameSite=Lax;Secure',cookie_domain:'dpdpa-compliance.com'});
+  loaded=true;
+  window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
   const tag=document.createElement('script');
   tag.async=true;tag.referrerPolicy='no-referrer';
-  tag.src='https://www.googletagmanager.com/gtag/js?id='+stream;
+  tag.src='https://www.googletagmanager.com/gtm.js?id='+container;
   document.head.append(tag);
+ }else{
+  gtag('consent','update',{...privacy,analytics_storage:'granted'});
  }
  measure('page_view');
 }
