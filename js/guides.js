@@ -41,7 +41,7 @@ export function initGuides(){
  const root=document.createElement('div');root.id='guideLayer';
  if(root.showPopover)root.setAttribute('popover','manual');
  document.body.append(root);
- const prop=document.createElement('div');prop.className='guideProp';prop.innerHTML='<i class="parcelCube"><i></i><i></i><i></i></i>';root.append(prop);
+ const boxArt='<i class="parcelCube"><i></i><i></i><i></i></i>';
  const pets=['Pixel','Byte'].map((name,i)=>{
   const node=document.createElement('aside');
   node.className='ghostGuide '+(i?'byte':'pixel');node.inert=true;
@@ -51,8 +51,8 @@ export function initGuides(){
   return {node,button,text:node.querySelector('span'),draw:ghost(node.querySelector('canvas'),!!i),x:0,y:0,angry:0,talk:0};
  });
  let introduced=false,follow=null,parcel=0,paused=0;
- let enabled=true,scene='',until=0,lastActive=Date.now(),lastMove=0,turn=0,lesson=0;
- let nextLesson=Date.now()+30000,quarrel=false,locked=-1,lead=0,prevPoke=-1,lastPoke=0,streak=0;
+ let enabled=true,scene='',lastActive=Date.now(),lastMove=0,lesson=0;
+ let nextLesson=Date.now()+4600,locked=-1,lead=0,prevPoke=-1,lastPoke=0,streak=0;
  let mx=innerWidth*.6,my=innerHeight*.45,lastHint='',lastHintAt=0,missed=false,started=false;
  const page=()=>document.querySelector('main>[id^="view-"]:not(.view-hidden)')?.id.slice(5)||location.pathname.split('/')[1]||'home';
  const muted=()=>!enabled||document.hidden||!!document.querySelector('dialog[open]');
@@ -66,7 +66,8 @@ export function initGuides(){
   if(!on){p.node.classList.remove('speaking');if(locked===i)locked=-1}
  }
  function cancel(){
-  timers.forEach(clearTimeout);timers.clear();scene='';follow=null;prop.classList.remove('present');
+  panel.hidden=true;
+  timers.forEach(clearTimeout);timers.clear();scene='';follow=null;
   for(const p of pets){p.node.classList.remove('spar','enraged','listens','thinking');p.angry=0}
  }
  function clear(){
@@ -116,7 +117,7 @@ export function initGuides(){
   after(ms,clear);
  }
  function solo(i,text,angry=false,anchor=false,el=null,force=false){
-  if(!text||muted()||Date.now()<paused||(!force&&(['lesson','rescue','poke','fight'].includes(scene)||locked>=0)))return;
+  if(scene==='judge'||!text||muted()||Date.now()<paused||(!force&&(['lesson','rescue','poke','judge'].includes(scene)||locked>=0)))return;
   if(text===lastHint&&Date.now()-lastHintAt<5000)return;
   lastHint=text;lastHintAt=Date.now();start('solo',5500,i);follow=el;
   if(el)beside(i,el);else if(anchor)dock(i);else nearby(i);
@@ -142,7 +143,7 @@ export function initGuides(){
   else position(i,p.x+(p.x>innerWidth/2-110?-1:1)*262,p.y);
  }
  function story(index=lesson++%chats.length){
-  const [q,a]=chats[index];start('lesson',11400,0);
+  const [q,a]=chats[index];firstChat=false;start('lesson',9050,0);
   try{sessionStorage.setItem('dpdp-story',lesson)}catch{}
   dock(0);line(0,q,false,true);
   after(3400,()=>{
@@ -169,27 +170,74 @@ export function initGuides(){
   }
   nextLesson=now+18500;
  }
- function fight(){
-  quarrel=true;start('fight',8700,lead);prop.classList.add('present');
-  const small=innerWidth<650;
-  const first=turn++%2;
-  const lines=first?['Byte! You stole my sunny spot!','I was keeping it warm for you!','Then move your tail.','Fine. Room for two?']:['That box is mine, Byte!','I fetched it! You just sat in it!','You get the packing paper. Deal?','Deal. Best friends again.'];
-  for(let i=0;i<2;i++){
-   position(i,innerWidth/2-114+(i?1:-1)*(small?70:139),innerHeight*.52-100);
-   pets[i].node.classList.add('spar');
+ const cases=[
+  ['Who gets the box?','Mine! I’ll cover the old label with a new one.','Paws off, Pixel! Peel off the old address label first.',1,'An old label can reveal a name, phone number or address. Remove it before passing the box on.','Check a box you’re about to recycle. Can you still read the label?'],
+  ['The delivery photo','Crop the label and house number before sharing this photo.','It’s a cute photo. Just post it!',0,'A photo of a parcel can show exactly where someone lives. Check the background for faces, too.','Zoom in on the photo before sharing. What can you read?'],
+  ['The birthday surprise','The courier should get my birthday too. Maybe I’ll get cake!','Send only what the courier needs for delivery.',1,'An ordinary delivery needs a destination. A birthday adds information the courier doesn’t need for this job.','Check which fields your store sends to the delivery partner.'],
+  ['The order number','An order ID can identify a shopper if the store can look it up.','It’s just digits. No names, no personal data!',0,'The store can link that number to a customer record. Even a code can point to a person.','Before sharing a screenshot, look for order IDs and tracking links.'],
+  ['A gift for Byte','Only my details count. I paid for the gift.','My name and address are on the parcel too!',1,'A single order can hold information about both the buyer and the person receiving the gift.','Check whether your order map includes gift recipients.'],
+  ['The receipt debate','Check the customer’s marketing choice before sending an offer.','They gave us an email for the receipt. Send them a coupon!',0,'A receipt and a promotion serve different purposes. Asking for a receipt doesn’t tell you whether someone wants offers.','Check how your checkout separates order updates from marketing.']
+ ];
+ const panel=document.createElement('section');
+ panel.className='petCourt';panel.hidden=true;panel.setAttribute('aria-label','You be the judge');
+ panel.innerHTML=`<div class="courtBar"><b>YOU BE THE JUDGE</b><button type="button" data-end aria-label="Dismiss pet activities for this visit">×</button></div>
+ <div class="courtStage" aria-hidden="true"><canvas></canvas>${boxArt}<canvas></canvas></div>
+ <div aria-live="polite" aria-atomic="true"><h3></h3><p class="courtPrompt"></p></div>
+ <div class="opinions"><button type="button" data-vote="0"><b>Pixel</b><span></span></button><button type="button" data-vote="1"><b>Byte</b><span></span></button></div>
+ <div class="courtResult" hidden><p></p><button type="button" data-next>Another case →</button></div>
+ <button type="button" class="courtSkip" data-end>Enough for now</button>`;
+ root.append(panel);
+ const avatars=Array.from(panel.querySelectorAll('canvas'),(canvas,k)=>ghost(canvas,!!k));
+ const options=panel.querySelector('.opinions'),answer=panel.querySelector('.courtResult'),title=panel.querySelector('h3'),prompt=panel.querySelector('.courtPrompt');
+ let caseNo=0,currentCase=0,quietUntil=0,rounds=0,firstChat=true,stayQuiet=false,roundAt=0;
+ try{caseNo=Number(sessionStorage.getItem('dpdp-case'))||0;stayQuiet=sessionStorage.getItem('dpdp-quiet')==='yes'}catch{}
+ function drawCourt(t){
+  if(panel.hidden)return;
+  avatars.forEach((render,k)=>render(reduced.matches?1800:t,k?-.75:.75,0,false,!reduced.matches&&Math.floor((Date.now()-roundAt)/1750)%2===k,!reduced.matches&&Date.now()-roundAt<2350));
+ }
+ function invite(manual=false){
+  if(muted()||page()!=='home'||stayQuiet||typing())return;
+  cancel();scene='judge';firstChat=false;roundAt=Date.now();
+  pets.forEach((p,i)=>show(i,false));
+  currentCase=caseNo++%cases.length;
+  try{sessionStorage.setItem('dpdp-case',caseNo)}catch{}
+  const c=cases[currentCase];
+  panel.hidden=false;panel.classList.remove('settled');options.hidden=false;answer.hidden=true;
+  title.textContent=c[0];prompt.textContent='Can you settle this? Pick the safer choice.';
+  options.querySelectorAll('span').forEach((s,k)=>s.textContent=c[1+k]);
+  drawCourt(performance.now());
+  if(manual)options.querySelector('button').focus({preventScroll:true});
+  else rounds++;
+  quietUntil=Date.now()+100000;
+  nextLesson=quietUntil+20000;
+ }
+ function closeCourt(){
+  quietUntil=Date.now()+100000;nextLesson=quietUntil+20000;lastActive=Date.now();clear();
+ }
+ panel.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-end')){
+   stayQuiet=true;try{sessionStorage.setItem('dpdp-quiet','yes')}catch{}
+   closeCourt();return;
   }
-  line(0,lines[0],true);show(1,true);pets[1].node.classList.add('listens');
-  after(1750,()=>{pets[0].node.classList.add('listens');line(1,lines[1],true)});
-  after(4300,()=>{pets[1].node.classList.add('listens');line(0,lines[2]);pets.forEach(p=>p.node.classList.remove('spar'))});
-  after(6350,()=>{pets[0].node.classList.add('listens');line(1,lines[3])});
-  nextLesson=Date.now()+85000;
+  if(b.hasAttribute('data-next'))return invite(true);
+  if(!b.hasAttribute('data-vote')||options.hidden)return;
+  const c=cases[currentCase],winner=c[3]?'Byte':'Pixel',keys=e.detail===0;
+  title.textContent=+b.dataset.vote===c[3]?'You and '+winner+' got it!':winner+' has the better answer.';
+  prompt.textContent=c[4];answer.querySelector('p').textContent=c[5];
+  options.hidden=true;answer.hidden=false;panel.classList.add('settled');
+  if(keys)answer.querySelector('button').focus({preventScroll:true});
+ };
+ function eligible(){
+  return !document.activeElement?.closest('form')&&
+   !Array.from(document.querySelectorAll('#home-contact-section,#theatre .manual')).some(el=>{const b=el.getBoundingClientRect();return b.height>0&&b.top<innerHeight*.75&&b.bottom>100});
  }
  function paint(i,t){
   const p=pets[i],other=pets[1-i],now=Date.now(),still=reduced.matches;
   const look=other.node.inert?clamp((mx-p.x-110)/255,-1,1):(other.x>p.x?1:-1)*.86;
   p.draw(still?1800:t,still?0:look,still?0:clamp((my-p.y-132)/260,-1,1),now<p.angry,!still&&now<p.talk,p.node.classList.contains('spar'));
  }
- function activity(){lastActive=Date.now();if(scene==='fight'&&locked<0)clear()}
+ function activity(){lastActive=Date.now()}
  function repaint(){
   toggle.setAttribute('aria-pressed',String(enabled));toggle.querySelector('span').textContent=enabled?'Pets on':'Pets off';
   toggle.title='Turn pet guides '+(enabled?'off':'on');toggle.setAttribute('aria-label',toggle.title);
@@ -201,7 +249,7 @@ export function initGuides(){
  toggle.onclick=()=>{
   enabled=!enabled;clear();repaint();activity();
   try{localStorage.setItem('dpdp-guides',enabled?'on':'off')}catch{}
-  if(enabled){paused=0;welcome();nextLesson=Date.now()+45000}
+  if(enabled){paused=0;stayQuiet=false;try{sessionStorage.removeItem('dpdp-quiet')}catch{}welcome();nextLesson=Date.now()+4600;firstChat=true}
  };
  pets.forEach(({button},i)=>{
   button.onclick=()=>poke(i);
@@ -216,13 +264,15 @@ export function initGuides(){
   lastMove=Date.now();nearby(lead);
  },{passive:true});
  document.addEventListener('pointerover',e=>{mx=e.clientX;my=e.clientY},true);
- document.addEventListener('pointerdown',activity,{passive:true});
- document.addEventListener('keydown',e=>{activity();if(e.key==='Escape'){paused=Date.now()+30000;clear();nextLesson=Date.now()+30000}});
+ document.addEventListener('pointerdown',e=>{activity();if(scene==='judge'&&!panel.contains(e.target))closeCourt()},{passive:true});
+ document.addEventListener('focusin',e=>{if(scene==='judge'&&!panel.contains(e.target))closeCourt()});
+ document.addEventListener('keydown',e=>{activity();if(e.key==='Escape'){if(scene==='judge'){stayQuiet=true;try{sessionStorage.setItem('dpdp-quiet','yes')}catch{}closeCourt()}paused=Date.now()+30000;clear();nextLesson=Date.now()+30000}});
  document.addEventListener('visibilitychange',()=>{activity();clear();nextLesson=Date.now()+8000});
  window.addEventListener('resize',()=>{pets.forEach((p,i)=>{if(!p.node.inert)position(i,p.x,p.y)})});
  let scrollTimer;
  window.addEventListener('scroll',()=>{
   activity();
+  if(scene==='judge'){if(!eligible())closeCourt();return}
   if(muted()||scene==='poke'||scene==='rescue')return;
   if(follow){
    const r=follow.getBoundingClientRect();
@@ -273,7 +323,7 @@ export function initGuides(){
  function navigate(){
   route=page();paused=0;locked=-1;lead=visits[route]?.[0]||0;cancel();activity();
   pets.forEach((p,i)=>{p.node.classList.remove('speaking');if(route!=='home'||i!==lead)show(i,false)});
-  arrival=Date.now()+760;nextLesson=Date.now()+30000;
+  arrival=Date.now()+760;nextLesson=Date.now()+(firstChat?4600:65000);
  }
  const routeObserver=new MutationObserver(()=>{if(page()!==route)navigate()});
  document.querySelectorAll('main>[id^="view-"]').forEach(v=>routeObserver.observe(v,{attributes:true,attributeFilter:['class']}));
@@ -319,17 +369,25 @@ export function initGuides(){
   if(hidden){hidden=false;clear()}
   const now=Date.now();
   if(now<paused)return;
-  if(now>=arrival){arrival=Infinity;if(!scene&&!typing())welcome()}
-  if(route!=='home'||typing()||scene||locked>=0)return;
+  if(now>=arrival){arrival=Infinity;if(!scene&&!typing()&&(route!=="home"||!stayQuiet))welcome()}
+  if(route!=='home'||typing())return;
+  if(scene==='judge'){
+   if(!eligible()||(now-roundAt>32000&&!panel.matches(':hover,:focus-within')))closeCourt();
+   return;
+  }
+  const nearTop=document.querySelector('.hero-section').getBoundingClientRect().bottom>=innerHeight*.52;
+  if(!stayQuiet&&firstChat&&nearTop&&now>=nextLesson&&locked<0&&(!scene||(scene==='solo'&&!follow))){story(0);lesson=Math.max(1,lesson);return}
+  if(scene||locked>=0)return;
   if(pets[lead].node.inert&&arrival===Infinity)clear();
-  if(document.querySelector('.hero-section').getBoundingClientRect().bottom<innerHeight*.52)return;
-  if(!quarrel&&now-lastActive>=24000&&!reduced.matches){fight();return}
-  if(now>=nextLesson&&now-lastHintAt>16000&&now-lastActive<9000)story();
+  if(stayQuiet||now<quietUntil||!eligible())return;
+  if(rounds<2&&now-lastActive>=14000){invite();return}
+  if(nearTop&&now>=nextLesson&&now-lastHintAt>16000&&now-lastActive<9000)story();
  },250);
  let lastDraw=0;
  setInterval(()=>{
   if(muted()||reduced.matches||(!scene&&Date.now()-lastDraw<125))return;
   lastDraw=Date.now();
+  if(scene==='judge'){drawCourt(performance.now());return}
   pets.forEach((p,i)=>{if(!p.node.inert)paint(i,performance.now())});
  },55);
  return {hint,tab};
