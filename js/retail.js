@@ -141,7 +141,7 @@ export function mount(initTabs){
  if(manual)start();else question();
  setupMotion();
 }
-import {initGuides} from './guides.js';
+import {initGuides} from './guides.js?v=e341107';
 let cat=()=>{};
 function setupMotion(){
  const guides=initGuides();
