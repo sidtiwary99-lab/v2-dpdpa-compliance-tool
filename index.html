@@ -8,7 +8,7 @@
   <title>DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment</title>
   <meta name="description" content="Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps." />
   <link rel="canonical" href="https://dpdpa-compliance.com/" />
-  <meta name="theme-color" content="#132c35" />
+  <meta name="theme-color" content="#161619" />
   <link rel="icon" href="/assets/shield.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/logo-512.png" />
 
@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/styles/motion.css" />
   <link rel="stylesheet" href="/styles/main.css" />
   <link rel="stylesheet" href="/styles/assessment.css" />
-</head>
+  <link rel="stylesheet" href="/styles/showcase.css" />
+<link rel="stylesheet" href="/styles/tour.css"></head>
 <body>
   <!-- Top Indian Statutory Jurisdiction Ribbon with High-Res Tiranga & Ashok Stambh PNGs -->
   <div class="jurisdiction-bar">
@@ -107,6 +108,7 @@
       </nav>
 
       <div class="header-actions">
+        <button id="guideSwitch" type="button" aria-pressed="true" title="Turn pet guides off"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.5" ry="3.4" transform="rotate(-20 4 10)"/><ellipse cx="9" cy="5" rx="2.5" ry="3.5"/><ellipse cx="15" cy="5" rx="2.5" ry="3.5"/><ellipse cx="20" cy="10" rx="2.5" ry="3.4" transform="rotate(20 20 10)"/><path d="M5 16Q12 4 19 16C23 24 15 20 12 20S1 24 5 16"/></svg><span>Pets on</span></button>
         <button type="button" class="btn-pill btn-cobalt btn-sm" data-route="assessment">Free 3-Min Check →</button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">Menu</button>
       </div>
@@ -120,15 +122,17 @@
     <div id="view-home">
       <!-- HERO SECTION WITH SIRCLE TEAL-PEACH CURTAIN SHEET & BORDERLESS DATA DIAGRAM -->
       <section class="hero-section">
+        <div class="hero-backdrops" aria-hidden="true"><div class="hero-backdrop is-current"></div><div class="hero-backdrop"></div></div>
+
         <div class="hero-grid hero-curtain-inner">
           <div class="hero-copy">
             <span class="kicker reveal-hero-item" style="animation-delay:0s">INDIA DPDP ACT 2023 &nbsp;·&nbsp; READINESS DIAGNOSTIC</span>
             <h1 class="hero-h1" id="hero-headline">Know your DPDPA<br />exposure in 3 minutes.</h1>
-            <p class="hero-sub reveal-hero-item" style="animation-delay:0.32s">A free DPDP assessment PDF that will help you identify gaps and be compliant.</p>
+            <p class="hero-sub reveal-hero-item" style="animation-delay:0.32s">Understand the personal data you handle. Find your compliance gaps. Get a clear plan to move forward.</p>
 
             <div class="hero-cta-row reveal-hero-item" style="animation-delay:0.46s">
               <button type="button" class="btn-pill btn-peach" data-route="assessment">Run Free Assessment →</button>
-              <button type="button" class="btn-pill btn-hero-ghost" data-route="home" data-scroll="home-contact-section">Talk to a DPDP specialist →</button>
+              <button type="button" class="btn-pill btn-hero-ghost" data-route="home" data-scroll="assessment-walkthrough">Watch the 24-second tour</button>
             </div>
 
             <div class="hero-meta-row reveal-hero-item" style="animation-delay:0.58s">
@@ -163,28 +167,28 @@
               <!-- Left: Collection Channels -->
               <div class="channel-col">
                 <button type="button" class="channel-node-btn" data-hero-channel="website">
-                  <span class="channel-icon" style="background:#e5f3f6;color:#1c7c96">
+                  <span class="channel-icon" style="background:#eeeef8;color:#69696f">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                   </span>
                   <span>Website &amp; Forms</span>
                 </button>
 
                 <button type="button" class="channel-node-btn" data-hero-channel="whatsapp">
-                  <span class="channel-icon" style="background:#e3f3f5;color:#166b82">
+                  <span class="channel-icon" style="background:#eeeef8;color:#5a5a5f">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.14-1.35a9.95 9.95 0 0 0 4.89 1.26h.01c5.51 0 9.99-4.47 9.99-9.99C22.03 6.47 17.55 2 12.03 2Zm5.81 14.18c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
                   </span>
                   <span>WhatsApp Leads</span>
                 </button>
 
                 <button type="button" class="channel-node-btn" data-hero-channel="app">
-                  <span class="channel-icon" style="background:#f9ebe4;color:#c9754d">
+                  <span class="channel-icon" style="background:#ebebf5;color:#7e7e84">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                   </span>
                   <span>Mobile App &amp; SDK</span>
                 </button>
 
                 <button type="button" class="channel-node-btn" data-hero-channel="email">
-                  <span class="channel-icon" style="background:#f4eef5;color:#7e5b84">
+                  <span class="channel-icon" style="background:#f4eef5;color:#69696f">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
                   </span>
                   <span>Support &amp; Email</span>
@@ -194,9 +198,9 @@
               <!-- Center: Centered Data Fiduciary Hub (Dead-Center Alignment) -->
               <div class="vault-center-col">
                 <div class="fiduciary-vault-core" id="hero-fiduciary-core" role="button" tabindex="0">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1C7C96" stroke-width="1.8">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#69696f" stroke-width="1.8">
                     <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                    <path d="M9.5 12l2 2 3.5-4" stroke="#C9754D" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 12l2 2 3.5-4" stroke="#7e7e84" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                   <div style="font-size:14px;font-weight:700;color:var(--ink-primary)">Data Fiduciary</div>
                   <div style="font-size:11.5px;color:var(--ink-slate);line-height:1.35">Your Organization<br />Governs Purpose &amp; Rights</div>
@@ -206,21 +210,21 @@
               <!-- Right: Downstream Data Processors -->
               <div class="processor-col">
                 <button type="button" class="processor-node-btn" data-hero-processor="Cloud Storage">
-                  <span class="channel-icon" style="background:#e5f3f6;color:#1c7c96">
+                  <span class="channel-icon" style="background:#eeeef8;color:#69696f">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                   </span>
                   <span>Cloud Storage</span>
                 </button>
 
                 <button type="button" class="processor-node-btn" data-hero-processor="CRM & Marketing">
-                  <span class="channel-icon" style="background:#f9ebe4;color:#c9754d">
+                  <span class="channel-icon" style="background:#ebebf5;color:#7e7e84">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                   </span>
                   <span>CRM &amp; Marketing</span>
                 </button>
 
                 <button type="button" class="processor-node-btn" data-hero-processor="Analytics Engine">
-                  <span class="channel-icon" style="background:#f4eef5;color:#7e5b84">
+                  <span class="channel-icon" style="background:#f4eef5;color:#69696f">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                   </span>
                   <span>Analytics Engine</span>
@@ -241,249 +245,31 @@
         </div>
       </section>
 
-      <!-- BLENDED LIGHT COMPLIANCE CLOCK + FALLING DIGITS -->
-      <section class="clock-band" aria-label="DPDP Rules Enforcement Countdown">
-        <div class="clock-grid">
-          <div class="statutory-emblem-row">
-            <div class="emblem-light-badge">
-              <img class="clock-ashok" src="/assets/ashok-stambh.png" alt="Ashok Stambh Emblem of India" />
-              <img src="/assets/tiranga.png" alt="Indian National Flag" style="height:16px;width:24px;object-fit:contain;border-radius:2px" />
-            </div>
-            <div>
-              <span class="kicker">STATUTORY ENFORCEMENT DEADLINE · RULE 1 (DPDP RULES, 2025)</span>
-              <h2 style="font-size:28px;line-height:1.18;font-weight:700;margin-top:6px;letter-spacing:-0.02em;color:var(--ink-primary)">
-                Time left until full DPDPA penalties activate.
-              </h2>
-              <p style="font-size:14px;color:var(--ink-slate);margin-top:6px;line-height:1.5">
-                Following Gazette publication on Nov 13, 2025, full Data Fiduciary obligations &amp; penalties of up to ₹250 Cr under the Act’s Schedule take effect on <strong>May 13, 2027 (00:00 IST)</strong>.
-              </p>
-              <div class="phase-timeline">
-                <span>✓ Phase 1 (Nov 2025): Board Constituted</span>
-                <span>✓ Phase 2 (Nov 2026): Consent Managers</span>
-                <span style="color:var(--cobalt);font-weight:600">⏳ Phase 3 (May 13, 2027): Full Penalties</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="countdown-digits" aria-live="polite">
-            <div class="clock-unit">
-              <div class="clock-num-wrap"><div class="clock-num" id="clock-days">151</div></div>
-              <div class="clock-lbl">DAYS</div>
-            </div>
-            <div class="clock-unit">
-              <div class="clock-num-wrap"><div class="clock-num" id="clock-hours">06</div></div>
-              <div class="clock-lbl">HOURS</div>
-            </div>
-            <div class="clock-unit">
-              <div class="clock-num-wrap"><div class="clock-num" id="clock-mins">31</div></div>
-              <div class="clock-lbl">MINUTES</div>
-            </div>
-            <div class="clock-unit">
-              <div class="clock-num-wrap"><div class="clock-num" id="clock-secs">23</div></div>
-              <div class="clock-lbl">SECONDS</div>
-            </div>
-          </div>
+      <section class="showcase-section" id="assessment-walkthrough" aria-labelledby="walkthrough-title">
+        <div class="tourIntro"><div><span class="eyebrow">INTERACTIVE ASSESSMENT &nbsp; / &nbsp; 24 SECONDS</span><h2 id="walkthrough-title">One order. Five checks.<br><em>Where is the risk?</em></h2></div><p>Follow a retailer from checkout to a breach drill. See which controls hold up, what falls short and who should act first.</p></div>
+        <div id="theatre">
+          <div class="tstrip"><strong>Sample Retail Co.</strong><span>Online retail &nbsp; / &nbsp; 51–200 employees</span><button id="tryTour">Try it yourself</button></div>
+          <div id="rail"></div><div id="shot"></div>
+        </div>
+        <div class="tourEnd" id="reportDock">
+          <div class="dockHead"><div><span class="eyebrow">SAMPLE RETAIL CO.</span><h3 id="dockTitle">Five-area assessment</h3></div><a class="startNow" href="/assessment/" data-route="assessment">Start free assessment →</a></div>
+          <div id="dockActions" hidden><div class="reportTools"><button data-cmd="open">View report →</button><button data-cmd="pdf">Save report as PDF ↓</button><button data-cmd="actions">Action plan →</button><a href="/assessment/" data-route="assessment" class="companyNow">Get your personalized company assessment now →</a></div><small>To save a copy, choose “Save as PDF” in the print dialog.</small></div>
         </div>
       </section>
-
-      <!-- BORDERLESS SCROLL-DRIVEN DATA FLOW & LINEAR STAKEHOLDER CIRCUIT -->
-      <section class="section-alabaster" id="home-data-flow">
-        <div class="flow-header scroll-reveal">
-          <h2 class="section-h2">Watch your data earn<br />compliance as it moves.</h2>
-          <p class="editorial-sub">
-            Built directly into the page with zero boxed tiles—follow how raw customer exposure flows cleanly from collection channels through stakeholders into live audit graphs.
-          </p>
-        </div>
-
-        <div class="flow-pipeline-wrap" id="flow-pipeline-wrap">
-          <svg class="flow-conduit-svg" viewBox="0 0 1180 980" preserveAspectRatio="none">
-            <path d="M 240 120 C 240 310, 940 270, 940 470 C 940 670, 240 620, 240 830" fill="none" stroke="#1C7C96" stroke-opacity="0.16" stroke-width="3" />
-            <path id="scroll-conduit-solid" class="conduit-dash-flow" d="M 240 120 C 240 310, 940 270, 940 470 C 940 670, 240 620, 240 830" fill="none" stroke="#1C7C96" stroke-width="2.4" stroke-linecap="round" />
-            <circle id="scroll-flow-bead" cx="240" cy="120" r="8" fill="#1C7C96" stroke="#ffffff" stroke-width="3" />
-          </svg>
-
-          <!-- STAGE 01: Kinetic Pop-Up Business Personal Data Exposure Radar (Scroll-Spun Orbit Rings) -->
-          <div class="flow-row flow-stage-card">
-            <div class="flow-visual-borderless" data-scrub-parallax="-0.06">
-              <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> LIVE PERSONAL DATA EXPOSURE RADAR</span>
-              <div class="exposure-popup-stage" id="stage1-popup-stage">
-                <svg class="exposure-radar-svg" id="stage1-radar-svg" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet">
-                  <g id="stage1-orbit-rings">
-                    <circle cx="280" cy="180" r="78" fill="none" stroke="#1C7C96" stroke-opacity="0.22" stroke-dasharray="5 6" />
-                    <circle cx="280" cy="180" r="126" fill="none" stroke="#C9754D" stroke-opacity="0.2" stroke-dasharray="5 6" />
-                    <circle cx="280" cy="180" r="168" fill="none" stroke="#1C7C96" stroke-opacity="0.14" stroke-dasharray="3 6" />
-                  </g>
-                  <circle class="core-radar-wave" cx="280" cy="180" r="58" fill="none" stroke="#1C7C96" stroke-width="1.5" />
-                  <circle class="core-radar-wave" style="animation-delay:1.6s" cx="280" cy="180" r="58" fill="none" stroke="#C9754D" stroke-width="1.5" />
-                </svg>
-                <div class="exposure-center-orb">
-                  <span class="kicker" style="font-size:9px;letter-spacing:0.06em">EXPOSURE CORE</span>
-                  <strong style="font-size:12.5px;line-height:1.25;margin-top:3px;color:var(--ink-primary)">Business ↔<br />Individual</strong>
-                  <span style="font-size:10.5px;color:var(--cobalt);font-weight:600;margin-top:4px"><span id="exposure-popup-count">12</span>+ Touchpoints</span>
-                </div>
-                <div class="exposure-nodes-layer" id="stage1-nodes-layer"></div>
-              </div>
-              <div class="circuit-readout-strip" id="stage1-popup-readout">Everyday customer touchpoints pop up continuously around your business.</div>
-            </div>
-            <div class="flow-copy" data-scrub-parallax="0.04">
-              <span class="kicker">STAGE 01 &nbsp;·&nbsp; EVERYDAY PERSONAL DATA EXPOSURE</span>
-              <span class="sircle-mask"><h3 class="sircle-mask-inner">One customer interaction sparks hidden exposure.</h3></span>
-              <p>From website visits and WhatsApp chats to checkout addresses, delivery logs, and HR records—personal data keeps popping up across every daily business workflow.</p>
-            </div>
-          </div>
-
-          <!-- STAGE 02: Borderless Linear Stakeholder Circuit (Multi-Axis Converging Nodes) -->
-          <div class="flow-row is-reversed flow-stage-card">
-            <div class="flow-copy" data-scrub-parallax="0.04">
-              <span class="kicker">STAGE 02 &nbsp;·&nbsp; LINEAR STAKEHOLDER CIRCUIT</span>
-              <span class="sircle-mask"><h3 class="sircle-mask-inner">Clear roles: Principal, Fiduciary &amp; Processors.</h3></span>
-              <p>Hover or click any stakeholder node in this linear circuit to understand legal accountability under Sections 2, 6, and 8—and how datasets flow safely across your stack.</p>
-            </div>
-
-            <div class="flow-visual-borderless" data-scrub-parallax="-0.05">
-              <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> INTERACTIVE STAKEHOLDER LINEAGE CIRCUIT</span>
-              <div class="linear-circuit-grid">
-                <button type="button" class="linear-node" data-converge="left" data-stakeholder-id="principal">
-                  <span class="kicker" style="font-size:10px">01 · DATA PRINCIPAL</span>
-                  <div class="linear-node-title">Individual / Customer</div>
-                  <div class="linear-node-sub">Owns &amp; consents to personal datasets</div>
-                  <div class="linear-dataset-tags">
-                    <span>Name</span><span>Phone</span><span>Email</span><span>Address</span><span>Device ID</span>
-                  </div>
-                </button>
-
-                <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true">
-                  <path class="conduit-dash-flow" d="M 2 12 L 28 12" stroke="#1C7C96" stroke-width="2.2" />
-                  <polyline points="23,7 29,12 23,17" fill="none" stroke="#1C7C96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-
-                <button type="button" class="linear-node is-active" data-converge="up" data-stakeholder-id="fiduciary">
-                  <span class="kicker" style="font-size:10px">02 · DATA FIDUCIARY</span>
-                  <div class="linear-node-title">Your Organization</div>
-                  <div class="linear-node-sub">Governs purpose, consent &amp; safeguards</div>
-                  <div class="linear-dataset-tags">
-                    <span>Purpose Control</span><span>Safeguards</span><span>Rights SLA</span>
-                  </div>
-                </button>
-
-                <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true">
-                  <path class="conduit-dash-flow" d="M 2 12 L 28 12" stroke="#C9754D" stroke-width="2.2" />
-                  <polyline points="23,7 29,12 23,17" fill="none" stroke="#C9754D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-
-                <button type="button" class="linear-node" data-converge="right" data-stakeholder-id="processor">
-                  <span class="kicker" style="font-size:10px">03 · DATA PROCESSORS</span>
-                  <div class="linear-node-title">Cloud, CRM &amp; Analytics</div>
-                  <div class="linear-node-sub">Processes strictly under Sec. 8(2) DPA</div>
-                  <div class="linear-dataset-tags">
-                    <span>Cloud DB</span><span>CRM Sync</span><span>Analytics</span>
-                  </div>
-                </button>
-              </div>
-              <div class="circuit-readout-strip" id="circuit-readout-strip"></div>
-            </div>
-          </div>
-
-          <!-- STAGE 03: Organizations Assessed Benchmark & Readiness Curve -->
-          <div class="flow-row flow-stage-card">
-            <div class="flow-visual-borderless" data-scrub-parallax="-0.05">
-              <div class="authority-counter-header">
-                <span class="telemetry-live-pill" style="margin-bottom:0"><span class="live-dot live-dot-pulse"></span> ORGANIZATIONS ASSESSED BENCHMARK</span>
-                <span class="authority-hypo-note">Illustrative counter</span>
-              </div>
-
-              <div class="authority-stat-row">
-                <div class="authority-big-num-wrap">
-                  <span class="authority-big-num org-assessed-live">700</span><span class="authority-plus">+</span>
-                </div>
-                <div class="authority-stat-copy">
-                  <strong>Organizations assessed with this tool</strong>
-                  <span>Evaluating privacy readiness across daily channels &amp; breach response controls.</span>
-                </div>
-              </div>
-
-              <svg viewBox="0 0 500 245" width="100%" style="display:block;overflow:visible">
-                <line x1="24" y1="45" x2="476" y2="45" stroke="#ded3c6" stroke-dasharray="4 6" />
-                <line x1="24" y1="100" x2="476" y2="100" stroke="#ded3c6" stroke-dasharray="4 6" />
-                <line x1="24" y1="155" x2="476" y2="155" stroke="#ded3c6" stroke-dasharray="4 6" />
-                <line x1="24" y1="210" x2="476" y2="210" stroke="#d3c5b7" stroke-width="1.5" />
-
-                <!-- Rising Teal & Peach Bar Columns (Breathing Compliance Telemetry) -->
-                <rect class="telemetry-bar" x="44" y="168" width="24" height="42" rx="5" fill="#C9754D" fill-opacity="0.72" />
-                <rect class="telemetry-bar" style="animation-delay:0.25s" x="98" y="150" width="24" height="60" rx="5" fill="#C9754D" fill-opacity="0.82" />
-                <rect class="telemetry-bar" style="animation-delay:0.5s" x="152" y="132" width="24" height="78" rx="5" fill="#7E5B84" fill-opacity="0.78" />
-                <rect class="telemetry-bar" style="animation-delay:0.75s" x="206" y="114" width="24" height="96" rx="5" fill="#1C7C96" fill-opacity="0.76" />
-                <rect class="telemetry-bar" style="animation-delay:1.0s" x="260" y="96" width="24" height="114" rx="5" fill="#1C7C96" fill-opacity="0.84" />
-                <rect class="telemetry-bar" style="animation-delay:1.25s" x="314" y="80" width="24" height="130" rx="5" fill="#1C7C96" fill-opacity="0.90" />
-                <rect class="telemetry-bar" style="animation-delay:1.5s" x="368" y="64" width="24" height="146" rx="5" fill="#166B82" />
-                <rect class="telemetry-bar" style="animation-delay:1.75s" x="422" y="48" width="24" height="162" rx="5" fill="#166B82" />
-
-                <!-- Animated Running Spline Curve -->
-                <path class="telemetry-spline-loop" d="M 56 164 C 120 154, 180 128, 272 90 C 335 66, 390 52, 434 36" fill="none" stroke="#1C7C96" stroke-width="3.5" stroke-linecap="round" />
-
-                <!-- Radar Ripples on Key Checkpoints -->
-                <circle cx="164" cy="128" r="5" fill="#7E5B84" />
-                <circle class="telemetry-ripple" cx="164" cy="128" r="6" fill="none" stroke="#7E5B84" stroke-width="2" />
-                <circle cx="272" cy="90" r="5" fill="#1C7C96" />
-                <circle class="telemetry-ripple" style="animation-delay:0.8s" cx="272" cy="90" r="6" fill="none" stroke="#1C7C96" stroke-width="2" />
-                <circle cx="434" cy="36" r="6" fill="#C9754D" />
-                <circle class="telemetry-ripple" style="animation-delay:1.6s" cx="434" cy="36" r="6" fill="none" stroke="#C9754D" stroke-width="2.2" />
-
-                <text x="56" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Notice</text>
-                <text x="164" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Consent</text>
-                <text x="272" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">Tokenized</text>
-                <text x="380" y="230" text-anchor="middle" font-size="10.5" fill="#5c5f66">72h SLA</text>
-                <text x="434" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1C7C96">94%</text>
-              </svg>
-            </div>
-            <div class="flow-copy" data-scrub-parallax="0.04">
-              <span class="kicker">STAGE 03 &nbsp;·&nbsp; LIVE SAFEGUARDS &amp; AUDIT GRAPH</span>
-              <span class="sircle-mask"><h3 class="sircle-mask-inner">Real-time proof across every control.</h3></span>
-              <p>Continuous consent verification, safeguards across customer records, and 72-hour breach playbooks feed straight into your live organizational score.</p>
-            </div>
-          </div>
-        </div>
+      <section class="showcase-section" id="report-explorer" aria-labelledby="report-title" hidden>
+        <div class="showcase-heading"><span class="eyebrow">INSIDE YOUR SAMPLE REPORT</span><h2 id="report-title">What needs attention first?</h2><p>Inspect the findings, compare risks and open the full report to save a PDF.</p></div>
+        <div class="showcase-tabs" role="tablist" aria-label="Report sections" id="report-tabs"></div>
+        <div id="report-panel" role="tabpanel" class="feature-panel"></div>
       </section>
-
-      <!-- INTERACTIVE ASSESSMENT STUDIO PREVIEW -->
-      <section class="section-white">
-        <div class="container">
-          <div class="studio-head scroll-reveal">
-            <div>
-              <h2 class="section-h2">One diagnostic.<br />Every gap quantified.</h2>
-              <p style="font-size:17px;color:var(--ink-slate);margin-top:10px;max-width:560px">
-                Plugged directly into your landing flow so prospects and internal teams self-qualify in under 3 minutes.
-              </p>
-            </div>
-            <button type="button" class="btn-pill btn-ink" data-route="assessment">Launch Interactive Tool →</button>
-          </div>
-
-          <div class="studio-card scroll-reveal">
-            <div class="studio-tabs" id="studio-tabs"></div>
-            <div class="studio-grid">
-              <div>
-                <span class="kicker" id="studio-kicker">LIVE QUESTION PREVIEW · SECTION 6(4)</span>
-                <h3 id="studio-question" style="font-size:22px;line-height:1.3;margin-top:8px;font-weight:600;letter-spacing:-0.015em"></h3>
-                <div class="studio-options" id="studio-options"></div>
-              </div>
-
-              <div class="studio-score-box">
-                <div>
-                  <span class="kicker">DYNAMIC SCORE IMPACT</span>
-                  <div class="big-score" id="studio-score-value" style="margin-top:8px">78 / 100</div>
-                  <p id="studio-score-summary" style="font-size:14px;color:var(--ink-slate);margin-top:10px;line-height:1.5"></p>
-                </div>
-                <button type="button" class="btn-pill btn-cobalt" id="studio-continue-btn" style="width:100%">Continue Full 11-Point Assessment →</button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="showcase-section industry-section" id="home-data-flow" aria-labelledby="industry-title">
+        <div class="showcase-heading"><span class="eyebrow">PERSONAL DATA IS EVERYWHERE</span><h2 id="industry-title">Where does the data go?</h2><p>Select a sector, then follow a record from collection to its destination. Click either end to change the route.</p></div>
+        <div class="showcase-tabs" role="tablist" aria-label="Business sectors" id="sector-tabs"></div>
+        <div class="industry-panel" id="sector-panel" role="tabpanel" tabindex="0"></div>
       </section>
-
       <!-- ₹250 CR PENALTY SCHEDULE SIRCLE REVERSED GRADIENT CURTAIN SHOWCASE -->
       <section class="section-grad-reversed sircle-reveal-group">
         <div class="container scroll-reveal">
-          <span class="kicker" style="color:rgba(255,255,255,0.92);text-shadow:0 1px 8px rgba(19,44,53,0.18)">STATUTORY PENALTY EXPOSURE EXPLAINED · SECTION 33 &amp; THE SCHEDULE</span>
+          <span class="kicker" style="color:rgba(255,255,255,0.92);text-shadow:0 1px 8px rgba(22,22,25,0.18)">STATUTORY PENALTY EXPOSURE EXPLAINED · SECTION 33 &amp; THE SCHEDULE</span>
           <span class="sircle-mask"><h2 class="section-h2 sircle-mask-inner" style="margin-top:10px;max-width:780px;color:#ffffff">Why non-compliance carries up to ₹250 Cr liability.</h2></span>
           <p class="penalty-explainer">
             Under <strong>Section 33 and the Schedule to the DPDP Act, 2023</strong>, the Data Protection Board can impose financial penalties per instance of non-compliance—calculated without a revenue-percentage cap. Failure to safeguard stored customer or employee personal records carries the maximum statutory tier.
@@ -504,11 +290,11 @@
             <span class="telemetry-live-pill"><span class="live-dot live-dot-pulse"></span> AUDIT VERIFIED CONTROL BREAKDOWN</span>
             <div style="display:flex;align-items:center;gap:28px;margin-top:12px;flex-wrap:wrap">
               <svg class="sircle-untilt" width="146" height="146" viewBox="0 0 146 146">
-                <circle cx="73" cy="73" r="58" fill="none" stroke="#ebdfd3" stroke-width="12" />
-                <circle cx="73" cy="73" r="58" fill="none" stroke="#1C7C96" stroke-width="12" stroke-dasharray="306 365" stroke-linecap="round" transform="rotate(-90 73 73)" />
-                <circle class="ring-shimmer-arc" cx="73" cy="73" r="58" fill="none" stroke="#EBC7B5" stroke-width="12" stroke-dasharray="62 365" stroke-linecap="round" />
-                <text x="73" y="69" text-anchor="middle" font-size="28" font-weight="700" fill="#222328">84%</text>
-                <text x="73" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#5c5f66">VERIFIED</text>
+                <circle cx="73" cy="73" r="58" fill="none" stroke="#34343c" stroke-width="12" />
+                <circle cx="73" cy="73" r="58" fill="none" stroke="#d8d3ff" stroke-width="12" stroke-dasharray="306 365" stroke-linecap="round" transform="rotate(-90 73 73)" />
+                <circle class="ring-shimmer-arc" cx="73" cy="73" r="58" fill="none" stroke="#c8c8d1" stroke-width="12" stroke-dasharray="62 365" stroke-linecap="round" />
+                <text x="73" y="69" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">84%</text>
+                <text x="73" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#dad9ea">VERIFIED</text>
               </svg>
 
               <div style="flex:1;min-width:240px">
@@ -524,7 +310,7 @@
               </div>
               <div class="audit-bar-row">
                 <div class="audit-bar-head"><span>Consent Governance &amp; Withdrawal Parity</span><span style="color:var(--cobalt)">86%</span></div>
-                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:86%;background:#3a8b9b"></div></div>
+                <div class="audit-bar-track"><div class="audit-bar-fill" style="width:86%;background:#79797f"></div></div>
               </div>
               <div class="audit-bar-row">
                 <div class="audit-bar-head"><span>Safeguards &amp; 72h Breach Playbook</span><span style="color:var(--plum)">80%</span></div>
@@ -542,16 +328,16 @@
           <div class="proof-list">
             <span class="sircle-mask"><h2 class="section-h2 sircle-mask-inner">Legal rigor.<br />Engineering speed.</h2></span>
             <div class="proof-item">
-              <h4>Every personal dataset mapped &amp; verified</h4>
-              <p>Connect Website, WhatsApp, App, and Support streams straight to the safeguard controls that carry the Act’s highest penalties, without static boilerplate.</p>
+              <h4>Understand where personal data moves</h4>
+              <p>Identify the channels, business functions, and third parties that handle personal data across your organisation.</p>
             </div>
             <div class="proof-item">
-              <h4>Built for mass-email outreach conversion</h4>
-              <p>Turn cold executive clicks into interactive self-assessments that qualify urgency and route straight to your advisory desk.</p>
+              <h4>Clear priorities for your team</h4>
+              <p>Bring legal, HR, IT, and leadership together around a shared view of your readiness gaps and next actions.</p>
             </div>
             <div class="proof-item">
-              <h4>Plug in your custom assessment schema</h4>
-              <p>Share your compliance questionnaire file and the Readiness Diagnostic adapts instantly to your exact scoring logic.</p>
+              <h4>From assessment to implementation</h4>
+              <p>Use your readiness report as a starting point for a focused review with your privacy and security teams.</p>
             </div>
           </div>
         </div>
@@ -656,6 +442,7 @@
                 <button type="button" class="pill-select" data-role-pill>DPO / Privacy</button>
                 <button type="button" class="pill-select" data-role-pill>CISO / Engineering</button>
                 <button type="button" class="pill-select" data-role-pill>Founder / Exec</button>
+                <button type="button" class="pill-select" data-role-pill>Others</button>
               </div>
             </div>
 
@@ -666,6 +453,7 @@
                 <button type="button" class="pill-select" data-topic-pill>Gap Audit</button>
                 <button type="button" class="pill-select" data-topic-pill>SDF Readiness</button>
                 <button type="button" class="pill-select" data-topic-pill>Custom Plug-In</button>
+                <button type="button" class="pill-select" data-topic-pill>Others</button>
               </div>
             </div>
 
@@ -912,6 +700,7 @@
                 <button type="button" class="pill-select" data-role-pill>DPO / Privacy</button>
                 <button type="button" class="pill-select" data-role-pill>CISO / Engineering</button>
                 <button type="button" class="pill-select" data-role-pill>Founder / Exec</button>
+                <button type="button" class="pill-select" data-role-pill>Others</button>
               </div>
             </div>
             <div class="field-group">
@@ -921,6 +710,7 @@
                 <button type="button" class="pill-select" data-topic-pill>Gap Audit</button>
                 <button type="button" class="pill-select" data-topic-pill>SDF Readiness</button>
                 <button type="button" class="pill-select" data-topic-pill>Custom Plug-In</button>
+                <button type="button" class="pill-select" data-topic-pill>Others</button>
               </div>
             </div>
             <div class="field-group">
@@ -1471,5 +1261,7 @@
   <div class="toast" id="global-toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/showcase.js"></script>
 </body>
 </html>
+

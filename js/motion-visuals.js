@@ -20,7 +20,7 @@ export function initHeroTextStagger() {
     words.forEach((word, wIdx) => {
       const span = document.createElement('span');
       span.className = 'stagger-word';
-      span.textContent = word + (wIdx < words.length - 1 ? '\u00A0' : '');
+      span.textContent = word + (wIdx < words.length - 1 ? ' ' : '');
       if (!prefersReduced) {
         span.style.animationDelay = `${(0.06 + wordIndex * 0.085).toFixed(3)}s`;
       } else {
@@ -172,15 +172,15 @@ export function initHeroDataExposureDiagram() {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const channelColors = {
-    website: '#FFFFFF',
-    whatsapp: '#EBC7B5',
-    app: '#FFFFFF',
-    email: '#F9EBE4',
+    website: '#ffffff',
+    whatsapp: '#c8c8d1',
+    app: '#ffffff',
+    email: '#ebebf5',
   };
   const procColors = {
-    'Cloud Storage': '#EBC7B5',
-    'CRM & Marketing': '#FFFFFF',
-    'Analytics Engine': '#F9EBE4',
+    'Cloud Storage': '#c8c8d1',
+    'CRM & Marketing': '#ffffff',
+    'Analytics Engine': '#ebebf5',
   };
 
   let pathElements = {};
@@ -306,7 +306,7 @@ export function initHeroDataExposureDiagram() {
       const dx = Math.max(24, x2 - x1);
       const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx * 0.5).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.5).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
       const id = btn.dataset.heroChannel;
-      drawCurve(id, d, channelColors[id] || '#FFFFFF', `${(i * 0.45).toFixed(2)}s`, `${(2.6 + i * 0.16).toFixed(2)}s`);
+      drawCurve(id, d, channelColors[id] || '#ffffff', `${(i * 0.45).toFixed(2)}s`, `${(2.6 + i * 0.16).toFixed(2)}s`);
     });
 
     const pLen = processorBtns.length;
@@ -320,7 +320,7 @@ export function initHeroDataExposureDiagram() {
       const dx = Math.max(24, x2 - x1);
       const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx * 0.5).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx * 0.5).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
       const pName = btn.dataset.heroProcessor;
-      drawCurve(pName, d, procColors[pName] || '#EBC7B5', `${(0.3 + j * 0.55).toFixed(2)}s`, `${(2.5 + j * 0.18).toFixed(2)}s`);
+      drawCurve(pName, d, procColors[pName] || '#c8c8d1', `${(0.3 + j * 0.55).toFixed(2)}s`, `${(2.5 + j * 0.18).toFixed(2)}s`);
     });
 
     applyHighlightState();
@@ -508,48 +508,8 @@ export function initLinearCircuitInteractive() {
   activate('fiduciary');
 }
 
-// Hypothetical Organizations Assessed Counter:
-// Starts at 700 when visitor lands, ticks by +1, +2, +3 for +7 over the first few minutes,
-// and increments by +2 every 5 minutes thereafter. Purely illustrative client-side counter.
-export function initOrganizationsAssessedCounter() {
-  const els = Array.from(document.querySelectorAll('.org-assessed-live'));
-  if (!els.length) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let count = 700;
-
-  const render = (animate = false) => {
-    const formatted = count.toLocaleString('en-IN');
-    els.forEach((el) => {
-      el.textContent = formatted;
-      if (animate && !reduced) {
-        el.classList.remove('is-tick-falling');
-        void el.offsetWidth;
-        el.classList.add('is-tick-falling');
-      }
-    });
-  };
-
-  render(false);
-
-  // First few minutes: +1, +2, +3, +1 (+7 total)
-  [
-    { delayMs: 4500, delta: 1 },
-    { delayMs: 18000, delta: 2 },
-    { delayMs: 45000, delta: 3 },
-    { delayMs: 110000, delta: 1 },
-  ].forEach(({ delayMs, delta }) => {
-    setTimeout(() => {
-      count += delta;
-      render(true);
-    }, delayMs);
-  });
-
-  // Every 5 minutes thereafter: +2
-  setInterval(() => {
-    count += 2;
-    render(true);
-  }, 300000);
-}
+// Keep the existing published count static; no simulated increments.
+export function initOrganizationsAssessedCounter() {}
 
 export function initScrollFlowConduit() {
   const wrap = document.getElementById('flow-pipeline-wrap');
@@ -571,3 +531,4 @@ export function initScrollFlowConduit() {
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
+

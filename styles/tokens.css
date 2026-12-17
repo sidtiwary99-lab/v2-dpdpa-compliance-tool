@@ -1,35 +1,35 @@
 :root {
   /* Webflow Sircle-Inspired Surface & Ink Theme (Ocean Teal · Warm Peach · Warm Cream) */
   --bg-white: #ffffff;
-  --bg-cream: #faf3ec;
-  --bg-alabaster: #faf3ec;
-  --bg-surface-alt: #f3e9df;
-  --bg-glass: rgba(250, 243, 236, 0.88);
-  --bg-hud: rgba(255, 255, 255, 0.94);
+  --bg-cream: #f1f1fb;
+  --bg-alabaster: #f1f1fb;
+  --bg-surface-alt: #e7e7f1;
+  --bg-glass: rgba(241,241,251, 0.88);
+  --bg-hud: rgba(255,255,255, 0.94);
 
-  --ink-primary: #222328;
-  --ink-slate: #5c5f66;
-  --ink-muted: #7b7c82;
-  --border-hairline: #e7ddd3;
+  --ink-primary: #141416;
+  --ink-slate: #5e5e63;
+  --ink-muted: #7b7b81;
+  --border-hairline: #d9d9e3;
 
   /* Sircle Ocean Teal & Warm Peach Brand Accents */
-  --cobalt: #1c7c96;
-  --cobalt-hover: #146379;
-  --cobalt-soft: #e5f3f6;
-  --peach: #ebc7b5;
-  --peach-hover: #e1b7a1;
-  --peach-soft: #f9ebe4;
-  --plum: #7e5b84;
-  --emerald: #1c7c96;
-  --emerald-soft: #e3f3f5;
-  --amber: #c9754d;
-  --amber-soft: #f9ebe4;
+  --cobalt: #69696f;
+  --cobalt-hover: #535358;
+  --cobalt-soft: #eeeef8;
+  --peach: #c8c8d1;
+  --peach-hover: #b9b9c1;
+  --peach-soft: #ebebf5;
+  --plum: #69696f;
+  --emerald: #69696f;
+  --emerald-soft: #eeeef8;
+  --amber: #7e7e84;
+  --amber-soft: #ebebf5;
   --crimson: #c2413b;
-  --crimson-soft: #fdf0ef;
+  --crimson-soft: #f1f1fb;
 
   /* Signature Diagonal Gradient Meshes (Ocean Teal <-> Warm Peach) */
-  --grad-teal-peach: linear-gradient(132deg, #166b82 0%, #3a8b9b 44%, #9da6a4 70%, #ebc7b5 100%);
-  --grad-peach-teal: linear-gradient(132deg, #ebc7b5 0%, #b4a5a0 34%, #3e8d9d 68%, #166b82 100%);
+  --grad-teal-peach: linear-gradient(132deg, #5a5a5f 0%, #79797f 44%, #a1a1a8 70%, #c8c8d1 100%);
+  --grad-peach-teal: linear-gradient(132deg, #c8c8d1 0%, #a4a4ac 34%, #7c7c82 68%, #5a5a5f 100%);
 
   /* Republic of India Statutory Reference Colors (Strict 3:2 Tiranga Proportions) */
   --india-saffron: #ff9933;
@@ -43,8 +43,8 @@
   --font-mono: 'IBM Plex Sans', 'SF Mono', ui-monospace, monospace;
 
   /* Elevation & Motion */
-  --shadow-soft: 0 14px 36px -8px rgba(22, 60, 74, 0.08);
-  --shadow-hover: 0 24px 52px -10px rgba(22, 60, 74, 0.14);
+  --shadow-soft: 0 14px 36px -8px rgba(30,30,33, 0.08);
+  --shadow-hover: 0 24px 52px -10px rgba(30,30,33, 0.14);
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Radii & Container */
@@ -55,3 +55,4 @@
   --radius-input: 14px;
   --max-w: 1240px;
 }
+

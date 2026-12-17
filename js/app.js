@@ -352,13 +352,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  document.querySelectorAll('[data-route]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      // Let Ctrl/Cmd/Shift-click and middle-click open the link in a new tab as usual.
-      if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
-      if (el.tagName === 'A') e.preventDefault();
-      switchView(el.dataset.route, el.dataset.scroll || null);
-    });
+  // Delegate routing so links in tab panels work after a panel is replaced.
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-route]');
+    if (!el) return;
+    if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
+    if (el.tagName === 'A') e.preventDefault();
+    switchView(el.dataset.route, el.dataset.scroll || null);
   });
 
   window.addEventListener('popstate', () => {
