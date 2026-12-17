@@ -84,6 +84,10 @@ content:
         label: Cover image description
         description: A few words describing the image, for screen readers and search engines.
         type: string
+      - name: address
+        label: Own web address (advanced, optional)
+        description: Leave empty for a normal article, which lives at /blog/<title>/. Only for a main guide that should live at its own address, such as /dpdpa-compliance/.
+        type: string
       - name: featured
         label: Feature at the top of the blog page
         description: Only one article is featured. If several are ticked, the newest one is used.

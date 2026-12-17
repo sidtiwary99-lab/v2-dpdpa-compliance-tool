@@ -4,15 +4,15 @@
     {
       "view": "home",
       "path": "/",
-      "title": "DPDPA Compliance: Free DPDP Act 2023 Readiness Assessment",
-      "description": "Check your readiness for India's DPDP Act, 2023 and DPDP Rules, 2025 in 3 minutes. Get a free DPDPA compliance gap report with clear next steps.",
+      "title": "DPDPA Compliance: Free DPDP Act Compliance Checker & Guide",
+      "description": "Check your DPDPA compliance for free. Assess your readiness for the DPDP Act, 2023 and DPDP Rules, 2025, get a gap report, and read clear guides on every duty.",
       "priority": "1.0"
     },
     {
       "view": "assessment",
       "path": "/assessment/",
-      "title": "Free DPDPA Readiness Assessment | DPDP Act 2023 Gap Check",
-      "description": "Answer questions on consent, notices, security, breaches, vendors and rights, and get a free 8-page DPDPA readiness report for your organisation.",
+      "title": "Free DPDPA Compliance Checker & Readiness Assessment",
+      "description": "Free DPDPA compliance checker: answer questions on consent, notices, security, breaches, vendors and rights, and get an 8-page DPDP Act readiness report.",
       "priority": "0.9"
     },
     {

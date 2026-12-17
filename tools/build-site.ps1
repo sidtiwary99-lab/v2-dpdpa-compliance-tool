@@ -6,7 +6,8 @@
 
     /index.html, /assessment/index.html ...  one page per entry in js/routes.json, each opened on its
                                              own section with its own title, description and address
-    /blog/<name>/index.html                  one page per article in content/blog/<name>.md
+    /blog/<name>/index.html                  one page per article in content/blog/<name>.md (or at the
+                                             top-level address in its "address" field, for a guide)
     /blog/feed.xml, /sitemap.xml, /404.html
 
   It also copies assets/, js/, styles/, admin/, CNAME and robots.txt.
@@ -195,6 +196,19 @@ if (Test-Path $blogDir) {
     if (-not $slug) { throw "content/blog/$($f.Name): the file name has no letters or numbers to make an address from." }
     if ($slugs.ContainsKey($slug)) { throw "content/blog/$($f.Name): another article ($($slugs[$slug])) already uses the address /blog/$slug/." }
     $slugs[$slug] = $f.Name
+    # Optional "address": a guide can live at a top-level address such as /dpdpa-compliance/
+    # instead of /blog/<name>/.
+    $path = "/blog/$slug/"
+    $addr = "$($d['address'])".Trim()
+    if ($addr) {
+      $addr = '/' + $addr.Trim('/').ToLowerInvariant() + '/'
+      if ($addr -notmatch '^/[a-z0-9]+(-[a-z0-9]+)*/$') { throw "content/blog/$($f.Name): the address '$addr' must be one word or hyphenated words, like /dpdpa-compliance/." }
+      $taken = @($config.routes | ForEach-Object { $_.path }) + @('/blog/', '/assets/', '/js/', '/styles/', '/admin/', '/content/', '/tools/')
+      if ($taken -contains $addr) { throw "content/blog/$($f.Name): the address $addr is already used by the site." }
+      if ($slugs.ContainsKey($addr)) { throw "content/blog/$($f.Name): another article ($($slugs[$addr])) already uses the address $addr." }
+      $slugs[$addr] = $f.Name
+      $path = $addr
+    }
     $title = "$($d['title'])".Trim()
     if (-not $title) { throw "content/blog/$($f.Name): the article has no title." }
     $dateText = "$($d['date'])".Trim()
@@ -221,8 +235,9 @@ if (Test-Path $blogDir) {
 
     $posts += [pscustomobject]@{
       Slug        = $slug
-      Path        = "/blog/$slug/"
-      Url         = "$site/blog/$slug/"
+      Path        = $path
+      Url         = $site + $path
+      IsGuide     = [bool]$addr
       Title       = $title
       Description = $desc
       Date        = $date
@@ -446,7 +461,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
 [void]$sb.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
 $entries = @($config.routes | ForEach-Object { @{ loc = $site + $_.path; lastmod = $lastmod; priority = $_.priority } })
-$entries += @($published | ForEach-Object { @{ loc = $_.Url; lastmod = $(if ($_.Updated) { $_.Updated } else { $_.Date }).ToString('yyyy-MM-dd', $inv); priority = '0.6' } })
+$entries += @($published | ForEach-Object { @{ loc = $_.Url; lastmod = $(if ($_.Updated) { $_.Updated } else { $_.Date }).ToString('yyyy-MM-dd', $inv); priority = $(if ($_.IsGuide) { '0.9' } else { '0.6' }) } })
 foreach ($e in $entries) {
   [void]$sb.AppendLine('  <url>')
   [void]$sb.AppendLine("    <loc>$($e.loc)</loc>")
